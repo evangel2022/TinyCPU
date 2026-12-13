@@ -487,7 +487,7 @@ ld -m elf_x86_64 -static -nostdlib --build-id=none -e _start -o tinycpu obj/*.o
   `UNOBSERVABLE_PRIVILEGED`。
 * **`0x40000000` 以上的虚拟化叶子被有意不读取。**
 * **二进制文件未做代码签名。**
-* **本快照中没有 Git 历史**，因此项目依赖 SHA-256 清单而非提交记录。
+* **发布溯源**同时记录于 `reports/` 下的 SHA-256 清单，因此产物可在 Git 历史之外独立校验。
 * **未进行长时间稳定性测试。**
 
 完整清单：[`reports/P6-D/P6-D-KNOWN-LIMITATIONS.md`](reports/P6-D/P6-D-KNOWN-LIMITATIONS.md)。
@@ -560,7 +560,7 @@ Apache License 2.0 适用于本版本及后续版本；它无法追溯授予针�
 
 英文教程：[`docs/tutorial/en/`](docs/tutorial/en/)。
 
-发布准备报告：[`reports/RELEASE-PREP/RELEASE-PREP-REPORT.md`](reports/RELEASE-PREP/RELEASE-PREP-REPORT.md)。
+发布交付报告：[`reports/FINAL-RELEASE/FINAL-DELIVERY-REPORT.md`](reports/FINAL-RELEASE/FINAL-DELIVERY-REPORT.md)。
 
 ---
 

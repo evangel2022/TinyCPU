@@ -506,8 +506,8 @@ Detailed evidence: [`reports/P6-D/`](reports/P6-D/) and [`reports/P6-C/`](report
   architectural rule and labels it `UNOBSERVABLE_PRIVILEGED`.
 * **Hypervisor leaves above `0x40000000` are deliberately not read.**
 * **The binaries are not code-signed.**
-* **No Git history** is present in this snapshot, so the project relies on SHA-256 manifests rather
-  than commits.
+* **Release provenance** is also recorded as SHA-256 manifests under `reports/`, so artefacts
+  can be verified independently of Git history.
 * **No long-duration soak testing** has been performed.
 
 Full register: [`reports/P6-D/P6-D-KNOWN-LIMITATIONS.md`](reports/P6-D/P6-D-KNOWN-LIMITATIONS.md).
@@ -584,7 +584,7 @@ grant rights over copies distributed earlier without a license.
 
 Chinese tutorials: [`docs/tutorial/zh-CN/`](docs/tutorial/zh-CN/).
 
-Release preparation report: [`reports/RELEASE-PREP/RELEASE-PREP-REPORT.md`](reports/RELEASE-PREP/RELEASE-PREP-REPORT.md).
+Release delivery report: [`reports/FINAL-RELEASE/FINAL-DELIVERY-REPORT.md`](reports/FINAL-RELEASE/FINAL-DELIVERY-REPORT.md).
 
 ---
 
