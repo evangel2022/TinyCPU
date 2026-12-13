@@ -1,6 +1,6 @@
 TINYCPU P6-C - deep report / TXT+CSV export / TUI Topology
-Timestamp : 2026-12-13 18:44:25 +08:00
-Exe       : E:\AI-Apps\TinyCPU\build\release-fix\tinycpu.exe
+Timestamp : 2026-12-13 19:06:37 +08:00
+Exe       : E:\AI-Apps\TinyCPU\release\v0.1.0-dev\windows-x86_64\tinycpu.exe
 SHA256    : BED48742D8098670BA1A9679AD6D4242F980D32B18A80F135C3CFCA6ABF82295
 ========================================================================
 

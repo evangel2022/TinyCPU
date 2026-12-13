@@ -1,0 +1,335 @@
+# =============================================================================
+# TinyCPU - continuous integration
+#
+# WHY THIS EXISTS
+#   To prove, on every push, that the published sources still build and that the
+#   published artefacts still behave. It is deliberately small: build, verify,
+#   and check the documentation. It does not deploy, tag, release, or need any
+#   secret.
+#
+# WHAT IT CHECKS
+#
+#   build (ubuntu-latest)
+#     - assembles all 20 Linux modules with NASM and links a static ELF64
+#     - asserts the static-link guarantees: 0 PT_INTERP, 0 undefined symbols
+#     - asserts the produced binary matches the published SHA-256, which makes
+#       the Linux build reproducible-by-hash
+#     - runs every CLI view and checks real content comes out
+#     - exercises TXT/CSV export, including the overwrite refusal path
+#
+#   release-artifact (windows-latest)
+#     - does NOT build (NASM is not preinstalled on the runner, and installing
+#       it would add an unpinned download to CI)
+#     - runs the binary that is actually published in release/ so the shipped
+#       Windows executable is exercised on real Windows
+#     - asserts the privacy regression: no absolute developer path is embedded
+#       and the Export target is the relative filename
+#
+#   docs (ubuntu-latest)
+#     - checks every relative Markdown link and referenced asset resolves
+#     - checks the release hashes quoted in the documentation match the files
+#
+# NOT COVERED HERE (by design)
+#   - The full hardware-dependent regression suites (tests/*.ps1) require a real
+#     Windows console and specific CPUID behaviour; they are run manually and
+#     their results are recorded under reports/.
+#   - Any deployment or release action. Tagging is a human decision.
+# =============================================================================
+
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Linux build and runtime checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install NASM
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq nasm
+
+      - name: Show toolchain versions
+        run: |
+          nasm -v
+          ld -v
+
+      - name: Assemble all modules
+        run: |
+          set -euo pipefail
+          MODULES="cpuid cpu_info features report report5 report6 report_topo export6 \
+                   tui tui_pages linux_term linux_output linux_main cap_table \
+                   capability cpuid_explore environ_hv linux_environ topo_cpuid topo_collect"
+          mkdir -p obj
+          for m in $MODULES; do
+            nasm -f elf64 -I src/ -o "obj/$m.o" "src/$m.asm"
+          done
+          echo "assembled $(ls obj/*.o | wc -l) modules"
+
+      - name: Link static ELF64
+        run: |
+          set -euo pipefail
+          ld -m elf_x86_64 -static -nostdlib --build-id=none -e _start \
+             -o tinycpu obj/*.o
+          ls -l tinycpu
+
+      - name: Assert static-link guarantees
+        run: |
+          set -euo pipefail
+          file tinycpu
+          interp=$(readelf -l tinycpu | grep -c INTERP || true)
+          undef=$(nm -u tinycpu | wc -l)
+          echo "PT_INTERP entries: $interp"
+          echo "undefined symbols: $undef"
+          test "$interp" -eq 0  || { echo "FAIL: binary has a PT_INTERP (not static)"; exit 1; }
+          test "$undef"  -eq 0  || { echo "FAIL: binary has undefined symbols"; exit 1; }
+
+      - name: Verify the build is reproducible by hash
+        run: |
+          set -euo pipefail
+          expected="9baac2b9ec4317d068305d8e71642349b8ca4772c7270aefd81095fc773ea04d"
+          actual=$(sha256sum tinycpu | cut -d' ' -f1)
+          echo "expected: $expected"
+          echo "actual  : $actual"
+          if [ "$actual" != "$expected" ]; then
+            echo "FAIL: built binary does not match the published SHA-256."
+            echo "If the source changed on purpose, update release/ and the docs."
+            exit 1
+          fi
+
+      - name: CLI smoke tests
+        run: |
+          set -euo pipefail
+          # Classic report: 32 lines, no ANSI escapes
+          ./tinycpu --cli > classic.txt
+          lines=$(wc -l < classic.txt)
+          test "$lines" -eq 32 || { echo "FAIL: expected 32 lines, got $lines"; exit 1; }
+          grep -q 'TinyCPU v0.1.0-dev' classic.txt
+          grep -q 'CPU Vendor' classic.txt
+          if grep -q $'\033' classic.txt; then echo "FAIL: ANSI escapes in plain output"; exit 1; fi
+
+          # Deep report: all ten sections present
+          ./tinycpu --report > report.txt
+          for section in 'IDENTITY' 'THREE-LAYER CAPABILITY MATRIX' 'RAW EVIDENCE' \
+                         'XSAVE / AVX STATE EVIDENCE' 'RULE INTEGRITY' 'CPU TOPOLOGY' \
+                         'CACHE HIERARCHY' 'HYPERVISOR' 'DATA PROVENANCE' 'DETECTION LIMITS'; do
+            grep -q "$section" report.txt || { echo "FAIL: report missing section: $section"; exit 1; }
+          done
+
+          # Rule integrity counters must both be zero
+          grep -q 'unassigned L2_REASON : 0' report.txt
+          grep -q 'rule dispatch errors     : 0' report.txt
+
+          # Other views produce real content
+          ./tinycpu --cpuid    > cpuid.txt
+          ./tinycpu --features > features.txt
+          ./tinycpu --topology > topology.txt
+          test -s cpuid.txt    && test -s features.txt && test -s topology.txt
+          grep -q 'SUPPORTED' features.txt
+
+          echo "CLI smoke tests passed"
+
+      - name: Export and overwrite protection
+        run: |
+          set -euo pipefail
+          rm -rf exp && mkdir exp
+          ./tinycpu --export-txt exp/r.txt
+          test -s exp/r.txt || { echo "FAIL: TXT export produced no data"; exit 1; }
+          ./tinycpu --export-csv exp/r.csv
+          test -s exp/r.csv || { echo "FAIL: CSV export produced no data"; exit 1; }
+          grep -q '# SECTION,capabilities' exp/r.csv
+
+          # A second export to the same path must be refused with exit code 1
+          set +e
+          ./tinycpu --export-txt exp/r.txt
+          code=$?
+          set -e
+          test "$code" -eq 1 || { echo "FAIL: overwrite not refused (exit $code)"; exit 1; }
+
+          # A bad path must report exit code 2
+          set +e
+          ./tinycpu --export-txt no/such/dir/x.txt
+          code=$?
+          set -e
+          test "$code" -eq 2 || { echo "FAIL: bad path not reported (exit $code)"; exit 1; }
+
+          echo "export checks passed"
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-build-output
+          path: |
+            classic.txt
+            report.txt
+            features.txt
+            topology.txt
+            cpuid.txt
+          if-no-files-found: ignore
+          retention-days: 7
+
+  release-artifact:
+    name: Published Windows binary checks
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Run the published Windows binary
+        shell: pwsh
+        run: |
+          $exe = 'release/v0.1.0-dev/windows-x86_64/tinycpu.exe'
+          if (-not (Test-Path $exe)) { throw "published binary missing: $exe" }
+          $out = & $exe --cli
+          if ($LASTEXITCODE -ne 0) { throw "binary exited $LASTEXITCODE" }
+          if ($out.Count -ne 32) { throw "expected 32 output lines, got $($out.Count)" }
+          if ($out[0] -notmatch 'TinyCPU v0\.1\.0-dev') { throw "unexpected first line: $($out[0])" }
+          Write-Host "published Windows binary runs correctly"
+
+      - name: Privacy regression on the published binary
+        shell: pwsh
+        run: |
+          $exe = 'release/v0.1.0-dev/windows-x86_64/tinycpu.exe'
+          $bytes = [System.IO.File]::ReadAllBytes($exe)
+
+          # Build an ASCII view of the binary so embedded strings can be searched.
+          $sb = New-Object System.Text.StringBuilder
+          foreach ($b in $bytes) {
+            if ($b -ge 32 -and $b -le 126) { [void]$sb.Append([char]$b) } else { [void]$sb.Append([char]0) }
+          }
+          $text = $sb.ToString()
+
+          # A developer-specific absolute path must never ship.
+          foreach ($marker in @('AI-Apps', 'C:\Users\')) {
+            if ($text.Contains($marker)) {
+              throw "PRIVACY: published binary contains '$marker'"
+            }
+          }
+          # The user-facing relative filename must be present.
+          if (-not $text.Contains('tinycpu-report.txt')) {
+            throw "published binary lost its default export filename"
+          }
+          Write-Host "privacy regression passed: no absolute developer path embedded"
+
+      - name: Export smoke test on Windows
+        shell: pwsh
+        run: |
+          $exe = Resolve-Path 'release/v0.1.0-dev/windows-x86_64/tinycpu.exe'
+          $work = Join-Path $env:RUNNER_TEMP 'exptest'
+          New-Item -ItemType Directory -Path $work -Force | Out-Null
+          Push-Location $work
+          try {
+            & $exe --export-txt 'r.txt'
+            if (-not (Test-Path 'r.txt')) { throw "TXT export failed" }
+            if ((Get-Item 'r.txt').Length -lt 100) { throw "TXT export too small" }
+
+            & $exe --export-csv 'r.csv'
+            if (-not (Test-Path 'r.csv')) { throw "CSV export failed" }
+
+            & $exe --export-txt 'r.txt'
+            if ($LASTEXITCODE -ne 1) { throw "overwrite was not refused (exit $LASTEXITCODE)" }
+            Write-Host "Windows export checks passed"
+          } finally {
+            Pop-Location
+          }
+
+  docs:
+    name: Documentation links and hashes
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Verify relative Markdown links resolve
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, re, sys
+
+          root = os.getcwd()
+          link = re.compile(r'!?\[[^\]]*\]\(([^)]+)\)')
+          broken, checked = [], 0
+
+          for dirpath, _dirnames, filenames in os.walk(root):
+              if any(part in dirpath for part in ('.git', 'build', '.quarantine')):
+                  continue
+              for name in filenames:
+                  if not name.endswith('.md'):
+                      continue
+                  path = os.path.join(dirpath, name)
+                  with open(path, encoding='utf-8', errors='replace') as fh:
+                      text = fh.read()
+                  for target in link.findall(text):
+                      if target.startswith(('http://', 'https://', 'mailto:', '#')):
+                          continue
+                      checked += 1
+                      rel = target.split('#')[0]
+                      if not rel:
+                          continue
+                      resolved = os.path.normpath(os.path.join(dirpath, rel))
+                      if not os.path.exists(resolved):
+                          broken.append((os.path.relpath(path, root), target))
+
+          print(f'relative links checked: {checked}')
+          if broken:
+              print(f'BROKEN LINKS: {len(broken)}')
+              for f, t in broken[:40]:
+                  print(f'  {f} -> {t}')
+              sys.exit(1)
+          print('all relative links resolve')
+          PY
+
+      - name: Verify documented hashes match the published artifacts
+        run: |
+          set -euo pipefail
+          win_hash=$(sha256sum release/v0.1.0-dev/windows-x86_64/tinycpu.exe | cut -d' ' -f1)
+          lnx_hash=$(sha256sum release/v0.1.0-dev/linux-x86_64/tinycpu       | cut -d' ' -f1)
+          echo "release windows: $win_hash"
+          echo "release linux  : $lnx_hash"
+
+          # Every hash quoted in the READMEs must correspond to a real file.
+          for h in "$win_hash" "$lnx_hash"; do
+            if ! grep -rqi "$h" README.md README.zh-CN.md release/v0.1.0-dev/RELEASE-MANIFEST.md; then
+              echo "FAIL: hash $h is not documented anywhere"
+              exit 1
+            fi
+          done
+          echo "documented hashes match the published artifacts"
+
+      - name: Verify the historical P6-D binaries are unchanged
+        run: |
+          set -euo pipefail
+          check() {
+            actual=$(sha256sum "$1" | cut -d' ' -f1)
+            if [ "$actual" != "$2" ]; then
+              echo "FAIL: historical artifact changed: $1"
+              echo "  expected $2"
+              echo "  actual   $actual"
+              exit 1
+            fi
+            echo "unchanged: $1"
+          }
+          check dist/p6d/windows-x86_64/tinycpu.exe 8bad48b56745f793f4e8838a5fe59855fc099589691a3c17b51e1f4e68ceeed1
+          check dist/p6d/linux-x86_64/tinycpu       9baac2b9ec4317d068305d8e71642349b8ca4772c7270aefd81095fc773ea04d
+
+      - name: Verify LICENSE is present and is Apache-2.0
+        run: |
+          set -euo pipefail
+          test -f LICENSE || { echo "FAIL: LICENSE missing"; exit 1; }
+          grep -q 'Apache License' LICENSE
+          grep -q 'Version 2.0, January 2004' LICENSE
+          grep -q 'Copyright 2026 Lei Meng' LICENSE
+          echo "LICENSE verified"

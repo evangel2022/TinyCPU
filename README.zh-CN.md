@@ -448,6 +448,23 @@ nasm -f elf64 -I src/ -o obj/<m>.o src/<m>.asm
 ld -m elf_x86_64 -static -nostdlib --build-id=none -e _start -o tinycpu obj/*.o
 ```
 
+### 持续集成
+
+每次推送到 `main` 都会在 GitHub 托管运行器上执行
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml)。它**不会**部署、打标签或发布任何内容，
+也**不需要**任何密钥。它会检查：
+
+* Linux 构建能够汇编并链接，且产物与已发布的 SHA-256 完全一致（构建可按哈希复现）；
+* 静态链接保证成立 —— `PT_INTERP` 为 0、未定义符号为 0；
+* 每个命令行视图都产出真实内容，深度报告包含全部十个部分，且两项规则完整性计数均为 0；
+* TXT/CSV 导出可用，覆盖保护仍以退出码 1 / 2 拒绝；
+* **已发布的 Windows 二进制**能够运行，不包含开发者绝对路径，并通过其隐私回归检查；
+* 仓库中每个 Markdown 相对链接均可解析，文档中的哈希与实际文件一致，
+  历史 P6-D 二进制未被改动，且 `LICENSE` 为 Apache-2.0。
+
+`tests/` 下依赖硬件的回归套件需要真实 Windows 控制台和特定 CPUID 行为，因此以手动方式运行，
+结果记录在 `reports/` 中。
+
 ---
 
 ## 测试与验证摘要

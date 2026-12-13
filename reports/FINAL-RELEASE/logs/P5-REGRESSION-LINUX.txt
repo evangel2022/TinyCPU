@@ -1,6 +1,6 @@
 TINYCPU P5 - Linux acceptance suite
-2026-12-13 18:42:31 +0800
-Exe    : /mnt/e/AI-Apps/TinyCPU/build/release-fix/tinycpu-linux
+2026-12-13 19:07:57 +0800
+Exe    : /mnt/e/AI-Apps/TinyCPU/release/v0.1.0-dev/linux-x86_64/tinycpu
 SHA256 : 9baac2b9ec4317d068305d8e71642349b8ca4772c7270aefd81095fc773ea04d
 Size   : 95816 bytes
 ========================================================================

@@ -1,6 +1,6 @@
 ===========================================================================
 TinyCPU - AVX XGETBV safety-gate proof (Linux)
-Started : 2026-12-13 18:42:34 +0800
+Started : 2026-12-13 19:07:59 +0800
 ===========================================================================
 
 nasm : /usr/bin/nasm -> NASM version 2.14.02
@@ -110,4 +110,4 @@ NOTE: /home/user/TinyCPU-P6B/out-selftest/tinycpu_noosxsave
       It is kept outside dist/ and must never ship.
       The release artifact is dist/linux-x86_64/tinycpu.
 
-Finished: 2026-12-13 18:42:34 +0800
+Finished: 2026-12-13 19:08:00 +0800

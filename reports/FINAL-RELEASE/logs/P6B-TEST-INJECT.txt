@@ -1,5 +1,5 @@
 TINYCPU P6-B - INJECTION suite (deterministic CPUID double)
-Timestamp : 2026-12-13 18:43:24 +08:00
+Timestamp : 2026-12-13 19:07:17 +08:00
 Double    : src/topo_inject.asm    (assembled with -DTCP_BUILD_TEST_DOUBLE)
 Table     : tests/topo_inject_stub.asm  (rewritten per case)
 Collector : src/topo_collect.asm  (unmodified production code)

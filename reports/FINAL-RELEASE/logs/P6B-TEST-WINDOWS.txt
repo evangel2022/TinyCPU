@@ -1,6 +1,6 @@
 TINYCPU P6-B - topology / cache / hypervisor acceptance (Windows)
-Timestamp : 2026-12-13 18:43:22 +08:00
-Exe       : E:\AI-Apps\TinyCPU\build\release-fix\tinycpu.exe
+Timestamp : 2026-12-13 19:07:16 +08:00
+Exe       : E:\AI-Apps\TinyCPU\release\v0.1.0-dev\windows-x86_64\tinycpu.exe
 SHA256    : BED48742D8098670BA1A9679AD6D4242F980D32B18A80F135C3CFCA6ABF82295
 ========================================================================
 

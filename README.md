@@ -466,6 +466,25 @@ nasm -f elf64 -I src/ -o obj/<m>.o src/<m>.asm
 ld -m elf_x86_64 -static -nostdlib --build-id=none -e _start -o tinycpu obj/*.o
 ```
 
+### Continuous integration
+
+Every push to `main` runs [`.github/workflows/ci.yml`](.github/workflows/ci.yml) on GitHub-hosted
+runners. It does not deploy, tag, or release anything, and needs no secrets. It checks:
+
+* the Linux build assembles and links, and the result matches the published SHA-256 exactly
+  (the build is reproducible by hash);
+* the static-link guarantees hold — 0 `PT_INTERP`, 0 undefined symbols;
+* every CLI view produces real content, and the deep report contains all ten sections with both rule
+  integrity counters at zero;
+* TXT/CSV export works and overwrite protection still refuses with exit code 1 / 2;
+* the **published Windows binary** runs, carries no absolute developer path, and passes its privacy
+  regression;
+* every relative Markdown link in the repository resolves, the documented hashes match the real
+  files, the historical P6-D binaries are unchanged, and `LICENSE` is Apache-2.0.
+
+The hardware-dependent regression suites under `tests/` require a real Windows console and specific
+CPUID behaviour, so they are run manually; their results are recorded under `reports/`.
+
 ---
 
 ## Test and verification summary

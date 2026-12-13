@@ -1,6 +1,6 @@
 ===========================================================================
 TinyCPU - AVX XGETBV safety-gate proof
-Started : 2026-12-13 18:44:55 +08:00
+Started : 2026-12-13 19:07:09 +08:00
 ===========================================================================
 
 NASM      : C:\Users\evangel\Tools\nasm-3.02\nasm-3.02\nasm.exe
@@ -118,7 +118,7 @@ kernel32  : C:\Program Files (x86)\Windows Kits\10\Lib\10.0.26100.0\um\x64\kerne
   G8   PASS   XGETBV reachable only through an OSXSAVE-guarded call
 
 RESULT: AVX SAFETY GATE PROVEN
-Finished: 2026-12-13 18:45:01 +08:00
+Finished: 2026-12-13 19:07:10 +08:00
 
 NOTE: dist\selftest\tinycpu_noosxsave.exe is a TEST ARTIFACT only.
       It is built with -DTC_TEST_FORCE_NO_OSXSAVE and must never ship.
