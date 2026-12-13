@@ -471,8 +471,9 @@ ld -m elf_x86_64 -static -nostdlib --build-id=none -e _start -o tinycpu obj/*.o
 Every push to `main` runs [`.github/workflows/ci.yml`](.github/workflows/ci.yml) on GitHub-hosted
 runners. It does not deploy, tag, or release anything, and needs no secrets. It checks:
 
-* the Linux build assembles and links, and the result matches the published SHA-256 exactly
-  (the build is reproducible by hash);
+* the Linux build assembles and links, and the published release artifact still matches its
+  recorded SHA-256 (a fresh build is reported but not pinned — its bytes depend on the
+  assembler and linker versions on the host);
 * the static-link guarantees hold — 0 `PT_INTERP`, 0 undefined symbols;
 * every CLI view produces real content, and the deep report contains all ten sections with both rule
   integrity counters at zero;
