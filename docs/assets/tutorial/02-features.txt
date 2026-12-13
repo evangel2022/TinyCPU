@@ -1,0 +1,19 @@
+ Overview1  Features2  CPUID3  System4  Topology5  Export6
+Instruction Set Capability Matrix--------------------------------------------------------
+  CAPABILITY          HW (hardware)    OS (enablement)   USE (app usability)
+> MMX     YES           N/A             SUPPORTED
+  SSE           YES           N/A             SUPPORTED
+  SSE2          YES           N/A             SUPPORTED
+  SSE3          YES           N/A             SUPPORTED
+  SSSE3         YES           N/A             SUPPORTED
+  SSE4.1        YES           N/A             SUPPORTED
+  SSE4.2        YES           N/A             SUPPORTED
+  AES-NI        YES           N/A             SUPPORTED
+  POPCNT        YES           N/A             SUPPORTED
+  AVX           YES           YES             SUPPORTED
+  AVX2          YES           YES             SUPPORTED
+  FMA           YES           YES             SUPPORTED
+  BMI1          YES           N/A             SUPPORTED
+  BMI2          YES           N/A             SUPPORTED
+HW = CPUID bit only.  OS = OS state.  USE = what this process may execute.
+  Source: CPUID.00419270:0  bit 23  raw 00419270

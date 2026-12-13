@@ -1,0 +1,50 @@
+TinyCPU - Windows TUI private-path regression
+Timestamp : 2026-12-13 18:45:03 +08:00
+Exe       : E:\AI-Apps\TinyCPU\build\release-fix\tinycpu.exe
+SHA256    : BED48742D8098670BA1A9679AD6D4242F980D32B18A80F135C3CFCA6ABF82295
+========================================================================
+
+-- A. Source inspection (STATIC) --
+[PASS] STATIC T1   no hardcoded host path in any src/ file
+                  0 suspicious lines across 31 files
+[PASS] STATIC T1b  src/main.asm no longer defines an absolute export path
+                  checked for escaped-backslash literal
+[PASS] STATIC T1c  Windows export target uses the relative filename
+
+-- B. Binary inspection (STATIC) --
+[PASS] STATIC T2   binary contains no "AI-Apps" string
+[PASS] STATIC T2b  binary contains no absolute host path prefix
+[PASS] STATIC T3   binary still contains the relative export filename
+
+-- C. Runtime CLI output (RUN) --
+[PASS] RUN    T5Classic CLI --classic output free of private paths
+                  leaks: 
+[PASS] RUN    T5Report CLI --report output free of private paths
+                  leaks: 
+[PASS] RUN    T5Cpuid CLI --cpuid output free of private paths
+                  leaks: 
+[PASS] RUN    T5Features CLI --features output free of private paths
+                  leaks: 
+[PASS] RUN    T5Topology CLI --topology output free of private paths
+                  leaks: 
+
+-- D. Export outputs (RUN) --
+[PASS] RUN    T8a  TXT export still writes the file
+                  exit=0
+[PASS] RUN    T8b  CSV export still writes the file
+                  exit=0
+[PASS] RUN    T8c  overwrite protection still refuses (exit 1)
+                  exit=1
+[PASS] RUN    T6   exported TXT report free of private paths
+                  leaks: 
+[PASS] RUN    T7   exported CSV free of private paths
+                  leaks: 
+
+-- E. Portable TUI screen text (STATIC) --
+[PASS] STATIC T4   Export page renders the configured path verbatim (no injected absolute)
+
+-- Summary --
+checks: 17   PASS: 17   FAIL: 0
+  RUN    : 10
+  STATIC : 7
+RESULT: PASS

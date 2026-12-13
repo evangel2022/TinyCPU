@@ -1,0 +1,16 @@
+BASELINE-INTEGRITY 54 unchanged, 15 changed, 0 missing
+CHANGED build/selftest/.text.bin
+CHANGED build/selftest/cpu_info.obj
+CHANGED build/selftest/cpuid.obj
+CHANGED build/selftest/features.obj
+CHANGED build/selftest/main.obj
+CHANGED build/selftest/report.obj
+CHANGED build/selftest/text.disasm.txt
+CHANGED build/selftest/tinycpu.map
+CHANGED build/selftest/win_output.obj
+CHANGED dist/selftest/tinycpu_noosxsave.exe
+CHANGED reports/P1/AVX-SAFETY-GATE.txt
+CHANGED reports/P1/TEST-LOG.txt
+CHANGED src/linux_main.asm
+CHANGED src/main.asm
+CHANGED tests/avx_safety_gate.ps1

@@ -1,0 +1,87 @@
+TINYCPU P6-B - topology / cache / hypervisor acceptance (Windows)
+Timestamp : 2026-12-13 09:43:38 +08:00
+Exe       : E:\AI-Apps\TinyCPU\dist\p6b\windows-x86_64\tinycpu.exe
+SHA256    : E60F90642246D4E4165C1E4F174D28F77BF06A43DCD94B06A837CB7AF8D75C27
+========================================================================
+
+-- A. Release binary must not contain the test double --
+[PASS] STATIC  A1     Release binary does not contain TCP_TEST_DOUBLE_MARKER
+                       marker string absent
+[PASS] STATIC  A2     Release binary does not contain the double table symbol
+                       tcp_double_table absent
+[PASS] STATIC  A3     topo_inject.asm refuses to assemble without its test guard
+                       assembly is refused unless -DTCP_BUILD_TEST_DOUBLE is given
+[PASS] STATIC  A4     No build artifact under dist/ was produced from topo_inject.asm
+                       injection builds are written to build\p6b\inj only
+
+-- B. Real hardware: topology (RUN) --
+[PASS] RUN     B1     --topology runs and exits cleanly
+                       exit=0
+[PASS] RUN     B2     Topology section is present
+[PASS] RUN     B3     A topology source leaf is stated (0x1F or 0x0B fallback)
+                         Source leaf   : CPUID leaf 0x1F (V2 extended topology)
+[PASS] RUN     B4     At least one topology level row was emitted
+                       2 rows
+[PASS] RUN     B5     Walking captured more than subleaf 0 (multi-level)
+                       0    SMT            2           1         0x00000020 | 1    CORE           20          7         0x00000020
+[PASS] RUN     B6     An SMT level was identified
+[PASS] RUN     B7     A CORE level was identified
+[PASS] RUN     B8     Derived logical-processors-per-core is non-zero
+                         Derived: 2 logical processors per core
+[PASS] RUN     B9     Every topology figure is labelled as the GUEST under a hypervisor
+                       guest caveat present
+
+-- C. Real hardware: cache (RUN) --
+[PASS] RUN     C1     Cache section is present
+[PASS] RUN     C2     Multiple cache levels were enumerated
+                       4 rows
+[PASS] RUN     C3     A DATA (L1D) cache row exists
+[PASS] RUN     C4     An INSTRUCTION (L1I) cache row exists
+[PASS] RUN     C5     A UNIFIED cache row exists
+[PASS] RUN     C6     Every computed cache size is in a plausible range (1 KiB .. 1 GiB)
+                       sizes: 49152, 32768, 2097152, 25165824
+[PASS] RUN     C7     L1 data cache size is 16..256 KiB on this machine
+                       1    DATA           49152B            12x64       1
+[PASS] RUN     C8     Line size is reported as a multiple of 32
+
+-- D. Real hardware: hypervisor (RUN) --
+[PASS] RUN     D1     Hypervisor section is present
+[PASS] RUN     D2     Hypervisor-present bit is reported
+                         Present bit   : CPUID.1:ECX[31] = 1
+[PASS] RUN     D3     Maximum hypervisor leaf is reported in range 0x40000000..0x4000FFFF
+                         Max HV leaf   : 0x4000000c
+[PASS] RUN     D4     Vendor string is printed as printable ASCII
+                       vendor = 'Microsoft Hv'
+[PASS] RUN     D5     Vendor string is explicitly NOT interpreted as a product
+[PASS] RUN     D6     Report states no leaf beyond 0x40000000 was read
+
+-- E. Legacy views unchanged (RUN) --
+[PASS] RUN     E1     Classic CLI output is 32 newline-terminated lines
+                       29 non-empty lines, 660 bytes, ends with LF = True
+[PASS] RUN     E2     Classic CLI is byte-identical to the P5.2 binary
+                       P5.2 660 B vs P6-B 660 B
+[PASS] RUN     E3report --report still produces output
+                       4187 bytes
+[PASS] RUN     E3cpuid --cpuid still produces output
+                       3803 bytes
+[PASS] RUN     E3features --features still produces output
+                       1431 bytes
+
+-- F. Source-level structural guarantees (STATIC) --
+[PASS] STATIC  F1     Topology walk is bounded by TCP_MAX_TOPO_LEVELS
+[PASS] STATIC  F2     Topology rows are bounded by TCP_MAX_TOPO_ROWS
+[PASS] STATIC  F3     Cache walk is bounded by TCP_MAX_CACHE_ROWS
+[PASS] STATIC  F4     Cache type 0 terminates the enumeration
+[PASS] STATIC  F5     Unrecognised level types are normalised, never coerced to CORE/SMT
+[PASS] STATIC  F6     Unrecognised cache types are normalised, never coerced
+[PASS] STATIC  F7     Cache size maths performs an explicit 64-bit overflow test
+[PASS] STATIC  F8     Hypervisor leaves are read only after the present bit is tested
+                       bit-test at 13930, namespace read at 14114
+[PASS] STATIC  F9     Duplicate-level guard exists (repeat detection stops the walk)
+[PASS] STATIC  F10    Status codes are separate from value fields in the data model
+
+-- Summary --
+checks: 42   PASS: 42   FAIL: 0
+  RUN (real hardware) : 28
+  STATIC (inspection) : 14
+RESULT: PASS

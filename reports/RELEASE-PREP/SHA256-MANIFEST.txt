@@ -1,0 +1,73 @@
+# TinyCPU - RELEASE-PREP - SHA256 MANIFEST
+# Generated: 2026-12-13 18:30:17 +08:00
+# Task: TINYCPU-RELEASE-PREP-001   Author: Lei Meng <evangel2022@163.com>
+
+# ======================================================================
+# 1. README FILES
+# ======================================================================
+7AA39DCC7341BD3E91237118EBA66F05B6BC9DAD04005F8CDCB3D4DCC9159F7F  README.md
+CAD3B984B7BCB4EC221E9680A0E687959B26145B5D386B6600E05DDF37FE1759  README.zh-CN.md
+
+# ======================================================================
+# 2. TUTORIALS
+# ======================================================================
+0598DC31A1B3C329726FA037FC38431EFA85F59A3FAA5D49254007C603C78FA9  docs/tutorial/en/01-download-and-first-launch.md
+09FDFF17DFD1C810819DA23F606E7BC8DC34A310A5268BDEE1B2E73A935A4287  docs/tutorial/en/02-cli-usage.md
+9DEFAB3DA00C02A38213DC209324915B02A3A3AC06EC486924940B7B9F377576  docs/tutorial/en/03-interactive-tui.md
+DB04D6DD512CE52D0A086474D12CCF746C9375573A722CDE2DB900E4B3ECFED6  docs/tutorial/en/04-capability-interpretation.md
+67E1AB8A9ED5C9D40464D853B4D58121B618A273E110FA89EAD6425374940AC7  docs/tutorial/en/05-deep-report-and-export.md
+9702945C1F122EE24C7A24EC799D52C55427F3B273670A40BCA0166F93D1E7BB  docs/tutorial/en/06-platform-notes.md
+CA6A8CAFF42C19AE39558FF1ED44A563AC6113AB9B8289E68C8B92B713631F25  docs/tutorial/en/README.md
+96A434A1B9656165E4FAA9FB7E1573ED71D8860BD109DE8DB26449D1856F96F7  docs/tutorial/zh-CN/01-download-and-first-launch.md
+60086401E79AF37F2C1C8AAAC3EC5CE5A4A642F70CC0397F12397F9A103B7B1F  docs/tutorial/zh-CN/02-cli-usage.md
+E98B823C4198AB22BF1171261102ACA78871DA4932AC57F799878D6DA537B5E6  docs/tutorial/zh-CN/03-interactive-tui.md
+E658844F536B7BD8E37B02B66E0B5FCE58DFA71948C7D04F095C2B922F57E5F0  docs/tutorial/zh-CN/04-capability-interpretation.md
+7DCAB4A6602E23092D5B73AB712140179C196488523E672D67AC497D479BEFE2  docs/tutorial/zh-CN/05-deep-report-and-export.md
+D946DFD2203511148453EED7EA873229FD7676A08D759A163C78EBDC90B0A319  docs/tutorial/zh-CN/06-platform-notes.md
+736BD6507AF2402E2C17A1E461EEAB74E9C796A4B9CE3F54074FE4D6B5C8367B  docs/tutorial/zh-CN/README.md
+
+# ======================================================================
+# 3. SCREENSHOT AND CLI CAPTURES (real program output)
+# ======================================================================
+FDEAF39A6F696180AAF7EAF03EBBF316D036F14FA345730D947545F99331C2B3  docs/assets/tutorial/01-overview.txt
+AA242C5CE5ADA93B95234ADEEF599A5CBE47C6EDF66650E840707225FA3B135C  docs/assets/tutorial/02-features.txt
+080B9421C017D096AADC45D8708DCEB34DC68D9B58D605A5B44DF77F00396321  docs/assets/tutorial/03-cpuid.txt
+0B70E72C7D7A91F020EE16C440B08205BA3F6424494C920F653E4ED484914786  docs/assets/tutorial/04-system.txt
+7C705205A1396D88BEC3A0D4CA9A647BAAF6C8BA5817095194822503AE02FB5B  docs/assets/tutorial/05-topology.txt
+67D4F7DD599CD0E5FBDEE2DF6D5DBE58C87918D4B86C7DD8BE42B8C1C2BF042D  docs/assets/tutorial/06-export.txt
+26E0C2C0EAC0FC884F1B6EE2239B24BC5886C2C4350A6FBE415E1D706FA77850  docs/assets/tutorial/capture_tui.py
+ACF2E8A0FE21BE41B810C597352B0A7AA3D9153E66F93F7A44E8D66686234094  docs/assets/tutorial/cli-classic.txt
+35F25F76CF23C9E56731CBBB63C66243A05D841BFEB7AF22CFCDFE0B65FC0EBB  docs/assets/tutorial/cli-cpuid.txt
+DF003B60C496C39A8267A641D05859F4514C7C33F9C84BBF3EC7452DC4AC543C  docs/assets/tutorial/cli-features.txt
+B1AFE0D60415A25BD8B0166B4D5F24688876D7E26E36F9253D5B4C5333D0EF20  docs/assets/tutorial/cli-report.txt
+3521A92CD8E53768F63F168A01490E2084BB6C4626F2E10B08CC9BB6F816E71E  docs/assets/tutorial/cli-topology.txt
+ACF2E8A0FE21BE41B810C597352B0A7AA3D9153E66F93F7A44E8D66686234094  docs/assets/tutorial/cli-unknown-switch.txt
+E06C6D8475CA0BEFEAABBC94B8EA7637792384F0CB8B056D23CF875918D6D63C  docs/assets/tutorial/export-sample.csv
+249808AD5916A5F21E140397C0B2AFC5444D0E8B7EBCF3290475E40773AC9331  docs/assets/tutorial/export-sample.txt
+
+# ======================================================================
+# 4. RELEASE STAGING (byte-identical copies; historical originals untouched)
+# ======================================================================
+9BAAC2B9EC4317D068305D8E71642349B8CA4772C7270AEFD81095FC773EA04D  release/v0.1.0-dev/linux-x86_64/tinycpu
+8BAD48B56745F793F4E8838A5FE59855FC099589691A3C17B51E1F4E68CEEED1  release/v0.1.0-dev/windows-x86_64/tinycpu.exe
+
+# ======================================================================
+# 5. HISTORICAL P6-D ORIGINALS - VERIFIED UNCHANGED
+# ======================================================================
+8BAD48B56745F793F4E8838A5FE59855FC099589691A3C17B51E1F4E68CEEED1  dist/p6d/windows-x86_64/tinycpu.exe
+9BAAC2B9EC4317D068305D8E71642349B8CA4772C7270AEFD81095FC773EA04D  dist/p6d/linux-x86_64/tinycpu
+# => windows MATCH
+# => linux   MATCH
+
+# ======================================================================
+# 6. RELEASE-PREP REPORTS
+# ======================================================================
+FFC215EB4EEFF6C289AC1DC54CD74A2A3AFAEF47E84543F75F5212D8B9753CEF  reports/RELEASE-PREP/LICENSE-DECISION-MEMO.md
+6BDDA293C06874B76CB0515F067A27E59EA628C31811AAF12EB477EDDE6A4714  reports/RELEASE-PREP/RELEASE-PREP-REPORT.md
+
+# ======================================================================
+# 7. NOT PRESENT BY DESIGN
+# ======================================================================
+# LICENSE  - not created; license selection is PENDING (owner decision)
+# NOTICE   - not created; depends on license choice
+# .git/    - repository not initialized (git operations prohibited)

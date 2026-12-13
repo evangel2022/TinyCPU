@@ -1,0 +1,11 @@
+ Overview1  Features2  CPUID3  System4  Topology5  Export6
+CPU Overview----------------------------------------------------------
+> CPU Vendor: GenuineIntel
+  CPU Brand:     Intel(R) Core(TM) i5-14600KF
+  Family:        0x00000006 (8)
+  Model:         0x000000b7 (8)
+  Stepping:      0x00000001 (8)
+  Architecture:  x86-64 (AMD64)
+  CPUID:         max basic 0x1c   max ext 0x80000008
+  Environment:   Ubuntu 20.04.6 LTS  /  Hypervisor present (CPUID.1:ECX[31]=1)
+Up/Down  Left/Right page  1-6 jump  Tab  Enter  R redetect  F1 help  Esc back  Q quit

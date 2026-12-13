@@ -1,0 +1,191 @@
+TINYCPU - P3 - TEST LOG (Linux x86-64)
+Generated: 2026-12-12 19:24:50 +08:00
+
+PART 1 of 2 - scripts/test-linux.sh (functional + ELF verification)
+==========================================================================
+
+===========================================================================
+TinyCPU Linux test run
+Started : 2026-12-12 19:24:33 +0800
+Executable: /mnt/e/AI-Apps/TinyCPU/dist/linux-x86_64/tinycpu
+Kernel    : Linux 6.18.58.1-microsoft-standard-WSL2 / x86_64
+===========================================================================
+
+-- Executing --
+  exit code : 0
+  stdout:
+    | TinyCPU v0.1.0-dev
+    | Platform: Linux x86-64
+    | Execution Environment: WSL2
+    | 
+    | CPU Vendor: GenuineIntel
+    | CPU Brand: Intel(R) Core(TM) i5-14600KF
+    | Family: 0x00000006 (6)
+    | Model: 0x000000b7 (183)
+    | Stepping: 0x00000001 (1)
+    | 
+    | CPUID Max Leaf (Basic): 0x0000001c (28)
+    | CPUID Max Leaf (Extended): 0x80000008 (2147483656)
+    | 
+    | Instruction Set:
+    | MMX: SUPPORTED
+    | SSE: SUPPORTED
+    | SSE2: SUPPORTED
+    | SSE3: SUPPORTED
+    | SSSE3: SUPPORTED
+    | SSE4.1: SUPPORTED
+    | SSE4.2: SUPPORTED
+    | AES-NI: SUPPORTED
+    | POPCNT: SUPPORTED
+    | AVX Hardware: SUPPORTED
+    | OSXSAVE: SUPPORTED
+    | AVX OS Enabled: SUPPORTED
+    | AVX Usable: SUPPORTED
+    | AVX2 Hardware: SUPPORTED
+    | AVX2: SUPPORTED
+    | FMA: SUPPORTED
+    | BMI1: SUPPORTED
+    | BMI2: SUPPORTED
+
+[PASS] T1 - Executable starts and exits with code 0
+       exit code = 0
+[PASS] T2 - All required report lines present
+       missing: none
+[PASS] T3 - All status values use the four permitted tokens
+       invalid: none
+[PASS] T4 - Identity fields match /proc/cpuinfo oracle
+       vendor 'GenuineIntel'/'GenuineIntel' brand 'Intel(R) Core(TM) i5-14600KF'/'Intel(R) Core(TM) i5-14600KF' family 6/6 model 183/183 step 1/1
+[PASS] T5 - AVX gating identity holds
+       HW=SUPPORTED OSXSAVE=SUPPORTED OS_EN=SUPPORTED => USABLE=SUPPORTED (expected SUPPORTED)
+[PASS] T6 - Environment labelled WSL2 (not claimed as bare metal)
+       Execution Environment: WSL2
+
+-- ELF image inspection --
+  file: /mnt/e/AI-Apps/TinyCPU/dist/linux-x86_64/tinycpu: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, not stripped
+  Entry point address : 0x401bd0
+  _start symbol       : 0x0000000000401bd0
+[PASS] T7 - ELF64 x86-64, statically linked, entry == _start
+       entry=0x401bd0 _start=0x0000000000401bd0 (equal numerically: yes)
+[PASS] T8 - No dynamic interpreter (no PT_INTERP)
+       no INTERP segment
+[PASS] T9 - No DT_NEEDED shared library (no libc dependency)
+       no dynamic section at all
+[PASS] T10 - No undefined (libc) symbols
+       no undefined symbols
+  syscalls observed   : exit write 
+[PASS] T10b - Output and exit performed via Linux syscalls only
+       observed: exit write 
+
+-- Write-failure handling --
+[PASS] T11 - Write failure yields a non-zero exit status
+       exit code when stdout=/dev/full : 1
+
+-- Summary --
+  PASS: 12    FAIL: 0
+
+Verdict: ALL CHECKS PASSED
+Finished: 2026-12-12 19:24:34 +0800
+
+
+PART 2 of 2 - tests/avx_safety_gate_linux.sh (AVX fault injection)
+==========================================================================
+
+===========================================================================
+TinyCPU - AVX XGETBV safety-gate proof (Linux)
+Started : 2026-12-12 19:22:01 +0800
+===========================================================================
+
+nasm : /usr/bin/nasm -> NASM version 2.14.02
+ld   : /usr/bin/ld -> GNU ld (GNU Binutils for Ubuntu) 2.34
+
+-- Building fault-injected variant (-DTC_TEST_FORCE_NO_OSXSAVE) --
+  assembled cpuid.o
+  assembled cpu_info.o
+  assembled features.o
+  assembled report.o
+  assembled linux_output.o
+  assembled linux_main.o
+  linked tinycpu_noosxsave (14824 bytes)
+
+-- Executing fault-injected variant --
+  exit code : 0
+  stdout:
+    | TinyCPU v0.1.0-dev
+    | Platform: Linux x86-64
+    | Execution Environment: WSL2
+    | 
+    | CPU Vendor: GenuineIntel
+    | CPU Brand: Intel(R) Core(TM) i5-14600KF
+    | Family: 0x00000006 (6)
+    | Model: 0x000000b7 (183)
+    | Stepping: 0x00000001 (1)
+    | 
+    | CPUID Max Leaf (Basic): 0x0000001c (28)
+    | CPUID Max Leaf (Extended): 0x80000008 (2147483656)
+    | 
+    | Instruction Set:
+    | MMX: SUPPORTED
+    | SSE: SUPPORTED
+    | SSE2: SUPPORTED
+    | SSE3: SUPPORTED
+    | SSSE3: SUPPORTED
+    | SSE4.1: SUPPORTED
+    | SSE4.2: SUPPORTED
+    | AES-NI: SUPPORTED
+    | POPCNT: SUPPORTED
+    | AVX Hardware: SUPPORTED
+    | OSXSAVE: NOT_SUPPORTED
+    | AVX OS Enabled: NOT_AVAILABLE
+    | AVX Usable: NOT_SUPPORTED
+    | AVX2 Hardware: SUPPORTED
+    | AVX2: NOT_SUPPORTED
+    | FMA: NOT_SUPPORTED
+    | BMI1: SUPPORTED
+    | BMI2: SUPPORTED
+
+-- Gate checks --
+[PASS] G1 - Process survived with injected OSXSAVE=NOT_SUPPORTED
+       exit code = 0 (132 would mean #UD -> SIGILL)
+[PASS] G2 - Full report still emitted
+       AVX Usable='NOT_SUPPORTED' AVX OS Enabled='NOT_AVAILABLE'
+[PASS] G3 - AVX OS Enabled = NOT_AVAILABLE (XGETBV not consulted)
+       got 'NOT_AVAILABLE'
+[PASS] G4 - AVX Usable = NOT_SUPPORTED despite hardware support
+       AVX Hardware='SUPPORTED' AVX Usable='NOT_SUPPORTED'
+[PASS] G5 - AVX2 degrades to NOT_SUPPORTED when AVX not usable
+       AVX2 Hardware='SUPPORTED' AVX2='NOT_SUPPORTED'
+[PASS] G6 - FMA degrades to NOT_SUPPORTED when AVX not usable
+       FMA='NOT_SUPPORTED'
+[PASS] G7 - BMI1/BMI2 unaffected by the AVX state gate
+       BMI1='SUPPORTED' BMI2='SUPPORTED'
+
+-- Instruction-level check (objdump) --
+  XGETBV instructions in binary : 1
+      40101a:	0f 01 d0             	xgetbv 
+  tc_xgetbv (wrapper)          : 0x0000000000401018
+  .skip_xgetbv (guard target)  : 0x0000000000401484
+  .after_xgetbv                : 0x0000000000401498
+  call to wrapper              : 401424:	e8 ef fb ff ff       	callq  401018 <tc_xgetbv>
+  call site address            : 0x401424
+  XGETBV instruction address   : 0x40101a (inside wrapper: PASS)
+  instruction before the call  : 401422:	75 60                	jne    401484 <tc_features_detect.skip_xgetbv>
+  branch target label          : <tc_features_detect.skip_xgetbv>
+  guard verdict                : PASS - conditional jump targets 0x401484, which skips the call at 0x401424 (call end 0x401429)
+[PASS] G8 - XGETBV reachable only through an OSXSAVE-guarded call
+       count=1 inside-wrapper=PASS guard=PASS
+
+-- Release artifact untouched --
+[PASS] G9 - Release binary built without the fault-injection define
+       release OSXSAVE='SUPPORTED' (host is OSXSAVE-capable => SUPPORTED expected)
+
+-- Summary --
+  PASS: 9    FAIL: 0
+
+RESULT: AVX SAFETY GATE PROVEN
+
+NOTE: /home/user/TinyCPU-P3/out-selftest/tinycpu_noosxsave
+      is a TEST ARTIFACT built with -DTC_TEST_FORCE_NO_OSXSAVE.
+      It is kept outside dist/ and must never ship.
+      The release artifact is dist/linux-x86_64/tinycpu.
+
+Finished: 2026-12-12 19:22:02 +0800

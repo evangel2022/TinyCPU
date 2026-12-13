@@ -1,0 +1,62 @@
+TINYCPU P5 - DEPENDENCY AND ARTIFACT VERIFICATION
+Generated: 2026-12-12 21:36:43 +08:00
+==========================================================================
+
+=== WINDOWS PE ===
+  SHA256 : 4400935CB0D1B163E6D1DFE56AB5E2A6B815A0C38807D4660D0E32D979A2D238
+  Size   : 24576 bytes
+  8664 machine (x64)
+  4 number of sections
+  20B magic # (PE32+)
+  6.00 subsystem version
+  3 subsystem (Windows CUI)
+
+  Dependencies:
+    KERNEL32.dll
+
+  Imports:
+    0 time date stamp
+    0 Index of first forwarder reference
+    308 GetStdHandle
+    292 GetLastError
+    5CD Sleep
+    2C9 GetNumberOfConsoleInputEvents
+    22A GetConsoleMode
+    544 SetConsoleMode
+    4A5 ReadConsoleInputW
+    230 GetConsoleScreenBufferInfo
+    664 WriteConsoleW
+    EB CreateFileW
+    665 WriteFile
+    A2 CloseHandle
+    18B ExitProcess
+    205 GetCommandLineW
+
+  CRT / forbidden runtime check:
+    absent: msvcrt
+    absent: ucrtbase
+    absent: libcmt
+    absent: vcruntime
+    absent: api-ms-win-crt
+    absent: shell32
+    absent: user32
+    absent: advapi32
+
+=== LINUX ELF ===
+  SHA256 : d6e401e3181ca7d93072541d24dcdb522af0578154620aeedae53cfc6c295d54
+  Size   : 56408 bytes
+
+  /mnt/e/AI-Apps/TinyCPU/dist/p5/linux-x86_64/tinycpu: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, not stripped
+    Class:                             ELF64
+    Data:                              2's complement, little endian
+    Type:                              EXEC (Executable file)
+    Machine:                           Advanced Micro Devices X86-64
+    Entry point address:               0x401b70
+
+  PT_INTERP count  : 0
+  Dynamic section  : 
+  Undefined syms   : 0
+  libc/glibc refs  : 0
+
+  Syscalls exercised (CLI):
+    write

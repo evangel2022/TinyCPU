@@ -1,0 +1,76 @@
+TINYCPU - P2 - CPU INFORMATION (reference data for a future Linux build)
+Source: /proc/cpuinfo, lscpu (READ ONLY). No CPUID program was built or run.
+Generated: 2026-12-12 19:15:23 +0800
+========================================================================
+
+A. IDENTITY (/proc/cpuinfo, first processor block)
+vendor_id	: GenuineIntel
+model name	: Intel(R) Core(TM) i5-14600KF
+cpu family	: 6
+model		: 183
+stepping	: 1
+microcode	: 0xffffffff
+cpuid level	: 28
+cpu MHz		: 3494.413
+
+B. TOPOLOGY
+  logical processors : 20
+  cpu cores	: 10
+  siblings	: 20
+  Architecture:                            x86_64
+  Address sizes:                           39 bits physical, 48 bits virtual
+  CPU(s):                                  20
+  Thread(s) per core:                      2
+  Core(s) per socket:                      10
+  Socket(s):                               1
+  Vendor ID:                               GenuineIntel
+  CPU family:                              6
+  Model:                                   183
+  Model name:                              Intel(R) Core(TM) i5-14600KF
+  Stepping:                                1
+  Virtualization:                          VT-x
+  Hypervisor vendor:                       Microsoft
+  Virtualization type:                     full
+
+C. FULL FLAGS LINE (as exposed to Linux)
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid tsc_known_freq pni pclmulqdq vmx ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves avx_vnni vnmi umip waitpkg gfni vaes vpclmulqdq rdpid movdiri movdir64b fsrm md_clear serialize ibt flush_l1d arch_capabilities
+
+D. TINYCPU TARGET FEATURES - presence in Linux flags
+  (Linux flag name per feature; this is a /proc view, NOT a CPUID read)
+  MMX          (mmx     ) : PRESENT
+  SSE          (sse     ) : PRESENT
+  SSE2         (sse2    ) : PRESENT
+  SSE3         (pni     ) : PRESENT
+  SSSE3        (ssse3   ) : PRESENT
+  SSE4.1       (sse4_1  ) : PRESENT
+  SSE4.2       (sse4_2  ) : PRESENT
+  AES-NI       (aes     ) : PRESENT
+  POPCNT       (popcnt  ) : PRESENT
+  AVX          (avx     ) : PRESENT
+  AVX2         (avx2    ) : PRESENT
+  FMA          (fma     ) : PRESENT
+  BMI1         (bmi1    ) : PRESENT
+  BMI2         (bmi2    ) : PRESENT
+
+E. XSAVE / OSXSAVE OBSERVATION  (IMPORTANT FOR AVX GATING)
+  Linux exposes these XSAVE-family tokens:
+    xsave
+    xsaveopt
+    xsavec
+    xgetbv1
+    xsaves
+  token 'osxsave' : ABSENT from /proc/cpuinfo flags
+
+  NOTE: the Linux kernel does not publish CPUID.1:ECX[27] OSXSAVE as a
+  separate /proc/cpuinfo flag. Its effect surfaces as the 'xsave' family,
+  and user space obtains XCR0 via XGETBV directly. Therefore the ABSENCE
+  of an 'osxsave' token here does NOT mean OSXSAVE is 0 in CPUID, and this
+  data must NOT be used to drive TinyCPU's AVX gating. TinyCPU will read
+  CPUID.1:ECX[27] directly, exactly as the Windows build does.
+  See ENV-AUDIT-REPORT.md section 8 for the marking (ASSUMPTION / NOT_VERIFIED).
+
+F. HYPERVISOR VISIBILITY
+  The 'hypervisor' flag is PRESENT in the flags line.
+  lscpu reports Hypervisor vendor: Microsoft
+  A future TinyCPU Linux build should state that it reports the CPU view
+  presented to the WSL2 VM, not bare metal.

@@ -1,0 +1,53 @@
+TINYCPU - P4 - CPU DETECTION & AVX GATING REGRESSION
+Generated: 2026-12-12 20:14:23 +08:00
+The P1 (Windows) and P3 (Linux) suites are re-run unchanged against the same
+detection core (cpuid.asm / cpu_info.asm / features.asm) that P4 builds.
+==========================================================================
+
+=== A. Windows suite (12 checks) ===
+  [PASS] T1 - Program executes and exits with code 0
+  [PASS] T2 - All required report lines present
+  [PASS] T3 - All status values use the four permitted tokens
+  [PASS] T5 - AVX gating identity holds
+  [PASS] T5b - AVX OS Enabled not fabricated when OSXSAVE unset
+  [PASS] T6 - CPUID leaf availability gating respected
+  [PASS] T4 - Identity fields match independent oracle
+  [PASS] T7 - Artifact is a valid PE32+ x64 console image
+  [PASS] T8 - No C Runtime imports
+  [PASS] T8b - No delay-loaded modules
+  [PASS] T9 - AVX XGETBV safety gate proven by fault injection
+  [PASS] T10 - Release binary not built with fault-injection define
+  Verdict: ALL CHECKS PASSED
+  suite exit code: 0
+
+=== B. Linux suite (12 checks) ===
+  [PASS] T1 - Executable starts and exits with code 0
+  [PASS] T2 - All required report lines present
+  [PASS] T3 - All status values use the four permitted tokens
+  [PASS] T4 - Identity fields match /proc/cpuinfo oracle
+  [PASS] T5 - AVX gating identity holds
+  [PASS] T6 - Environment labelled WSL2 (not claimed as bare metal)
+  [PASS] T7 - ELF64 x86-64, statically linked, entry == _start
+  [PASS] T8 - No dynamic interpreter (no PT_INTERP)
+  [PASS] T9 - No DT_NEEDED shared library (no libc dependency)
+  [PASS] T10 - No undefined (libc) symbols
+  [PASS] T10b - Output and exit performed via Linux syscalls only
+  [PASS] T11 - Write failure yields a non-zero exit status
+  Verdict: ALL CHECKS PASSED
+
+=== C. AVX fault injection detail (Windows, P1 harness) ===
+  [PASS] G1 - Process survived with injected OSXSAVE=NOT_SUPPORTED
+  [PASS] G2 - Full report still emitted
+  [PASS] G3 - AVX OS Enabled = NOT_AVAILABLE (XGETBV not consulted)
+  [PASS] G4 - AVX Usable = NOT_SUPPORTED despite hardware support
+  [PASS] G5 - AVX2 degrades to NOT_SUPPORTED when AVX not usable
+  [PASS] G6 - FMA degrades to NOT_SUPPORTED when AVX not usable
+  [PASS] G7 - BMI1/BMI2 unaffected by AVX state gate
+  [PASS] G8 - XGETBV reachable only through an OSXSAVE-guarded call
+  RESULT: AVX SAFETY GATE PROVEN
+
+=== D. TUI/CLI consistency ===
+  Both the CLI (report.asm) and the TUI (tui_pages.asm) read the SAME g_state
+  with the same field offsets, populated once by the same detection pipeline in
+  the platform entry point. Verified structurally and by comparing the rendered
+  values in reports/P4/LINUX-TUI-PAGES.txt against the CLI output above.

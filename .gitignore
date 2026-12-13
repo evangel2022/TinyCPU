@@ -1,0 +1,53 @@
+# =============================================================================
+# TinyCPU - .gitignore
+#
+# Philosophy: track SOURCE, DOCUMENTATION, TESTS, and deliberate RELEASE
+# ARTIFACTS. Do not track build intermediates, scratch working areas, or
+# transient program output.
+#
+# Tracks:   src/  tests/  docs/  reports/  release/  dist/  scripts/
+#           README.md  README.zh-CN.md  LICENSE
+# Ignores:  object files, link maps, scratch build trees, quarantine, and
+#           throwaway files produced by running the tool.
+# =============================================================================
+
+# ---- build intermediates ----------------------------------------------------
+build/
+*.obj
+*.o
+*.map
+*.pdb
+*.ilk
+*.exp
+*.lib
+
+# ---- scratch / temp ---------------------------------------------------------
+tmp/
+temp/
+*.tmp
+*.log.tmp
+
+# ---- local quarantine of previously untracked leftovers ---------------------
+# Kept on disk for reference but never published.
+.quarantine/
+
+# ---- transient output produced by RUNNING TinyCPU ---------------------------
+# The default export target and any report a user writes locally.
+tinycpu-report.txt
+report.txt
+report.csv
+*.report.txt
+
+# ---- editor / OS noise ------------------------------------------------------
+.vs/
+.vscode/
+.idea/
+*.swp
+*~
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# ---- Python (development analysis tools only; no runtime role) --------------
+__pycache__/
+*.pyc

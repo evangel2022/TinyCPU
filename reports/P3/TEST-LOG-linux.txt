@@ -1,0 +1,81 @@
+===========================================================================
+TinyCPU Linux test run
+Started : 2026-12-12 20:38:56 +0800
+Executable: /mnt/e/AI-Apps/TinyCPU/dist/linux-x86_64/tinycpu
+Kernel    : Linux 6.18.58.1-microsoft-standard-WSL2 / x86_64
+===========================================================================
+
+-- Executing --
+  exit code : 0
+  stdout:
+    | TinyCPU v0.1.0-dev
+    | Platform: Linux x86-64
+    | Execution Environment: WSL2
+    | 
+    | CPU Vendor: GenuineIntel
+    | CPU Brand: Intel(R) Core(TM) i5-14600KF
+    | Family: 0x00000006 (6)
+    | Model: 0x000000b7 (183)
+    | Stepping: 0x00000001 (1)
+    | 
+    | CPUID Max Leaf (Basic): 0x0000001c (28)
+    | CPUID Max Leaf (Extended): 0x80000008 (2147483656)
+    | 
+    | Instruction Set:
+    | MMX: SUPPORTED
+    | SSE: SUPPORTED
+    | SSE2: SUPPORTED
+    | SSE3: SUPPORTED
+    | SSSE3: SUPPORTED
+    | SSE4.1: SUPPORTED
+    | SSE4.2: SUPPORTED
+    | AES-NI: SUPPORTED
+    | POPCNT: SUPPORTED
+    | AVX Hardware: SUPPORTED
+    | OSXSAVE: SUPPORTED
+    | AVX OS Enabled: SUPPORTED
+    | AVX Usable: SUPPORTED
+    | AVX2 Hardware: SUPPORTED
+    | AVX2: SUPPORTED
+    | FMA: SUPPORTED
+    | BMI1: SUPPORTED
+    | BMI2: SUPPORTED
+
+[PASS] T1 - Executable starts and exits with code 0
+       exit code = 0
+[PASS] T2 - All required report lines present
+       missing: none
+[PASS] T3 - All status values use the four permitted tokens
+       invalid: none
+[PASS] T4 - Identity fields match /proc/cpuinfo oracle
+       vendor 'GenuineIntel'/'GenuineIntel' brand 'Intel(R) Core(TM) i5-14600KF'/'Intel(R) Core(TM) i5-14600KF' family 6/6 model 183/183 step 1/1
+[PASS] T5 - AVX gating identity holds
+       HW=SUPPORTED OSXSAVE=SUPPORTED OS_EN=SUPPORTED => USABLE=SUPPORTED (expected SUPPORTED)
+[PASS] T6 - Environment labelled WSL2 (not claimed as bare metal)
+       Execution Environment: WSL2
+
+-- ELF image inspection --
+  file: /mnt/e/AI-Apps/TinyCPU/dist/linux-x86_64/tinycpu: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, not stripped
+  Entry point address : 0x401bd0
+  _start symbol       : 0x0000000000401bd0
+[PASS] T7 - ELF64 x86-64, statically linked, entry == _start
+       entry=0x401bd0 _start=0x0000000000401bd0 (equal numerically: yes)
+[PASS] T8 - No dynamic interpreter (no PT_INTERP)
+       no INTERP segment
+[PASS] T9 - No DT_NEEDED shared library (no libc dependency)
+       no dynamic section at all
+[PASS] T10 - No undefined (libc) symbols
+       no undefined symbols
+  syscalls observed   : exit write 
+[PASS] T10b - Output and exit performed via Linux syscalls only
+       observed: exit write 
+
+-- Write-failure handling --
+[PASS] T11 - Write failure yields a non-zero exit status
+       exit code when stdout=/dev/full : 1
+
+-- Summary --
+  PASS: 12    FAIL: 0
+
+Verdict: ALL CHECKS PASSED
+Finished: 2026-12-12 20:38:57 +0800

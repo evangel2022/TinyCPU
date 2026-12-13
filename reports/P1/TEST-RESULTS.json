@@ -1,0 +1,74 @@
+[
+  {
+    "Id": "T1",
+    "Name": "Program executes and exits with code 0",
+    "Pass": true,
+    "Detail": "exit code = 0"
+  },
+  {
+    "Id": "T2",
+    "Name": "All required report lines present",
+    "Pass": true,
+    "Detail": "28 keys parsed"
+  },
+  {
+    "Id": "T3",
+    "Name": "All status values use the four permitted tokens",
+    "Pass": true,
+    "Detail": "checked 16 fields"
+  },
+  {
+    "Id": "T5",
+    "Name": "AVX gating identity holds",
+    "Pass": true,
+    "Detail": "HW=SUPPORTED OSXSAVE=SUPPORTED OS_EN=SUPPORTED -> USABLE=SUPPORTED (expected SUPPORTED)"
+  },
+  {
+    "Id": "T5b",
+    "Name": "AVX OS Enabled not fabricated when OSXSAVE unset",
+    "Pass": true,
+    "Detail": "OSXSAVE=SUPPORTED on this host; check not applicable, no fabrication possible"
+  },
+  {
+    "Id": "T6",
+    "Name": "CPUID leaf availability gating respected",
+    "Pass": true,
+    "Detail": "max ext 0x80000008 >= 0x80000004 -> brand must be present: True; max basic leaf = 0x20 (32)"
+  },
+  {
+    "Id": "T4",
+    "Name": "Identity fields match independent oracle",
+    "Pass": true,
+    "Detail": "brand: tinycpu='Intel(R) Core(TM) i5-14600KF' oracle='Intel(R) Core(TM) i5-14600KF' match=True | family: tinycpu=6 oracle=6 match=True | model : tinycpu=183 oracle=183 match=True | step  : tinycpu=1 oracle=1 match=True | vendor: tinycpu='GenuineIntel' found in oracle identifier=True | oracle machine = AMD64 (expect AMD64): True"
+  },
+  {
+    "Id": "T7",
+    "Name": "Artifact is a valid PE32+ x64 console image",
+    "Pass": true,
+    "Detail": "machine=0x8664 magic=0x020b subsystem=3 (WINDOWS_CUI)"
+  },
+  {
+    "Id": "T8",
+    "Name": "No C Runtime imports",
+    "Pass": true,
+    "Detail": "imported DLLs: KERNEL32.dll"
+  },
+  {
+    "Id": "T8b",
+    "Name": "No delay-loaded modules",
+    "Pass": true,
+    "Detail": "delay import directory is empty"
+  },
+  {
+    "Id": "T9",
+    "Name": "AVX XGETBV safety gate proven by fault injection",
+    "Pass": true,
+    "Detail": "tests\\avx_safety_gate.ps1 exit code = 0"
+  },
+  {
+    "Id": "T10",
+    "Name": "Release binary not built with fault-injection define",
+    "Pass": true,
+    "Detail": "release OSXSAVE = 'SUPPORTED' (host is OSXSAVE-capable, so SUPPORTED is expected)"
+  }
+]

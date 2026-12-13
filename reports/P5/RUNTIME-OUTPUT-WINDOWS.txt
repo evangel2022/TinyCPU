@@ -1,0 +1,190 @@
+TINYCPU P5 - RUNTIME OUTPUT EVIDENCE (Windows)
+Generated: 2026-12-12 21:37:03 +08:00
+Exe/SHA256: dist\p5\windows-x86_64\tinycpu.exe 4400935CB0D1B163E6D1DFE56AB5E2A6B815A0C38807D4660D0E32D979A2D238
+==========================================================================
+
+##### classic CLI #####
+  TinyCPU v0.1.0-dev
+  Platform: Windows x86-64
+  Execution Environment: Native Windows
+  
+  CPU Vendor: GenuineIntel
+  CPU Brand: Intel(R) Core(TM) i5-14600KF
+  Family: 0x00000006 (6)
+  Model: 0x000000b7 (183)
+  Stepping: 0x00000001 (1)
+  
+  CPUID Max Leaf (Basic): 0x00000020 (32)
+  CPUID Max Leaf (Extended): 0x80000008 (2147483656)
+  
+  Instruction Set:
+  MMX: SUPPORTED
+  SSE: SUPPORTED
+  SSE2: SUPPORTED
+  SSE3: SUPPORTED
+  SSSE3: SUPPORTED
+  SSE4.1: SUPPORTED
+  SSE4.2: SUPPORTED
+  AES-NI: SUPPORTED
+  POPCNT: SUPPORTED
+  AVX Hardware: SUPPORTED
+  OSXSAVE: SUPPORTED
+  AVX OS Enabled: SUPPORTED
+  AVX Usable: SUPPORTED
+  AVX2 Hardware: SUPPORTED
+  AVX2: SUPPORTED
+  FMA: SUPPORTED
+  BMI1: SUPPORTED
+  BMI2: SUPPORTED
+  
+  [exit code 0]
+
+##### --report #####
+  TinyCPU v0.1.0-dev - CPU Deep Diagnostic Report
+  Platform: Windows x86-64
+  Execution Environment: Native Windows
+  
+  # IDENTITY
+  --------------------------------------------------------------------------
+    Vendor:        GenuineIntel
+    Brand:         Intel(R) Core(TM) i5-14600KF
+    Max leaves:    0x00000020 / 0x80000008
+  
+  # THREE-LAYER CAPABILITY MATRIX
+  --------------------------------------------------------------------------
+  CAP              L1 HARDWARE      L2 OS ENABLE     L3 USABILITY
+  --------------------------------------------------------------------------
+  MMX             SUPPORTED       NOT_AVAILABLE   SUPPORTED
+  SSE             SUPPORTED       NOT_AVAILABLE   SUPPORTED
+  SSE2            SUPPORTED       NOT_AVAILABLE   SUPPORTED
+  SSE3            SUPPORTED       NOT_AVAILABLE   SUPPORTED
+  SSSE3           SUPPORTED       NOT_AVAILABLE   SUPPORTED
+  SSE4.1          SUPPORTED       NOT_AVAILABLE   SUPPORTED
+  SSE4.2          SUPPORTED       NOT_AVAILABLE   SUPPORTED
+  AES-NI          SUPPORTED       NOT_AVAILABLE   SUPPORTED
+  POPCNT          SUPPORTED       NOT_AVAILABLE   SUPPORTED
+  AVX             SUPPORTED       SUPPORTED       SUPPORTED
+  AVX2            SUPPORTED       SUPPORTED       SUPPORTED
+  FMA             SUPPORTED       SUPPORTED       SUPPORTED
+  BMI1            SUPPORTED       NOT_AVAILABLE   SUPPORTED
+  BMI2            SUPPORTED       NOT_AVAILABLE   SUPPORTED
+  --------------------------------------------------------------------------
+  
+  # RAW EVIDENCE (source of every verdict above)
+  --------------------------------------------------------------------------
+  CAP        SOURCE          REG   BIT       RAW VALUE
+  --------------------------------------------------------------------------
+  MMX       0x00000001:0    EDX   bit 23  raw 0xbfcbfbff
+  SSE       0x00000001:0    EDX   bit 25  raw 0xbfcbfbff
+  SSE2      0x00000001:0    EDX   bit 26  raw 0xbfcbfbff
+  SSE3      0x00000001:0    ECX   bit 0   raw 0xfffaf38b
+  SSSE3     0x00000001:0    ECX   bit 9   raw 0xfffaf38b
+  SSE4.1    0x00000001:0    ECX   bit 19  raw 0xfffaf38b
+  SSE4.2    0x00000001:0    ECX   bit 20  raw 0xfffaf38b
+  AES-NI    0x00000001:0    ECX   bit 25  raw 0xfffaf38b
+  POPCNT    0x00000001:0    ECX   bit 23  raw 0xfffaf38b
+  AVX       0x00000001:0    ECX   bit 28  raw 0xfffaf38b
+  AVX2      0x00000007:0    EBX   bit 5   raw 0x239c27a9
+  FMA       0x00000001:0    ECX   bit 12  raw 0xfffaf38b
+  BMI1      0x00000007:0    EBX   bit 3   raw 0x239c27a9
+  BMI2      0x00000007:0    EBX   bit 8   raw 0x239c27a9
+  --------------------------------------------------------------------------
+  
+  # XSAVE / AVX STATE EVIDENCE
+  --------------------------------------------------------------------------
+    XCR0 (low 32): 0x00000007
+    XGETBV run:    1
+    OSXSAVE:       SUPPORTED
+    AVX hardware:  SUPPORTED
+    AVX OS enabled: SUPPORTED
+    AVX usable:    SUPPORTED
+  
+  [exit code 0]
+
+##### --cpuid #####
+  TinyCPU v0.1.0-dev - CPUID Deep Dump
+  Only leaves within the declared maximum are queried.
+  
+    LEAF          SL    EAX         EBX         ECX         EDX
+  --------------------------------------------------------------------------
+    0x00000000  sl 0  0x00000020  0x756e6547  0x6c65746e  0x49656e69
+    0x00000001  sl 0  0x000b0671  0x18800800  0xfffaf38b  0xbfcbfbff
+    0x00000002  sl 0  0x00feff01  0x000000f0  0x00000000  0x00000000
+    0x00000003  sl 0  0x00000000  0x00000000  0x00000000  0x00000000   (all zero: unimplemented)
+    0x00000004  sl 0  0xfc004121  0x02c0003f  0x0000003f  0x00000000
+    0x00000005  sl 0  0x00000040  0x00000040  0x00000003  0x00002020
+    0x00000006  sl 0  0x009f8ff3  0x00000002  0x00000409  0x00030003
+    0x00000007  sl 0  0x00000002  0x239c27a9  0x184007a4  0xbc18c410
+    0x00000007  sl 1  0x00400810  0x00000000  0x00000000  0x00000000
+    0x00000008  sl 0  0x00000000  0x00000000  0x00000000  0x00000000   (all zero: unimplemented)
+    0x00000009  sl 0  0x00000000  0x00000000  0x00000000  0x00000000   (all zero: unimplemented)
+    0x0000000a  sl 0  0x07300605  0x00000000  0x00000007  0x00008603
+    0x0000000b  sl 0  0x00000001  0x00000002  0x00000100  0x00000018
+    0x0000000c  sl 0  0x00000000  0x00000000  0x00000000  0x00000000   (all zero: unimplemented)
+    0x0000000d  sl 0  0x00000007  0x00000340  0x00000340  0x00000000
+    0x0000000e  sl 0  0x00000000  0x00000000  0x00000000  0x00000000   (all zero: unimplemented)
+    0x0000000f  sl 0  0x00000000  0x00000000  0x00000000  0x00000000   (all zero: unimplemented)
+    0x00000010  sl 0  0x00000000  0x00000000  0x00000000  0x00000000   (all zero: unimplemented)
+    0x00000011  sl 0  0x00000000  0x00000000  0x00000000  0x00000000   (all zero: unimplemented)
+    0x00000012  sl 0  0x00000000  0x00000000  0x00000000  0x00000000   (all zero: unimplemented)
+    0x00000013  sl 0  0x00000000  0x00000000  0x00000000  0x00000000   (all zero: unimplemented)
+    0x00000014  sl 0  0x00000001  0x0000005f  0x00000007  0x00000000
+    0x00000015  sl 0  0x00000002  0x000000b6  0x0249f000  0x00000000
+    0x00000016  sl 0  0x00000000  0x00000000  0x00000000  0x00000000   (all zero: unimplemented)
+    0x00000017  sl 0  0x00000000  0x00000000  0x00000000  0x00000000   (all zero: unimplemented)
+    0x00000018  sl 0  0x00000000  0x00000000  0x00000000  0x00000000   (all zero: unimplemented)
+    0x00000019  sl 0  0x00000000  0x00000000  0x00000000  0x00000000   (all zero: unimplemented)
+    0x0000001a  sl 0  0x40000001  0x00000000  0x00000000  0x00000000
+    0x0000001b  sl 0  0x00000000  0x00000000  0x00000000  0x00000000   (all zero: unimplemented)
+    0x0000001c  sl 0  0x4000000b  0x00000007  0x00000007  0x00000000
+    0x0000001d  sl 0  0x00000000  0x00000000  0x00000000  0x00000000   (all zero: unimplemented)
+    0x0000001e  sl 0  0x00000000  0x00000000  0x00000000  0x00000000   (all zero: unimplemented)
+    0x0000001f  sl 0  0x00000001  0x00000002  0x00000100  0x00000018
+    0x00000020  sl 0  0x00000000  0x00000001  0x00000000  0x00000000
+    0x80000000  sl 0  0x80000008  0x00000000  0x00000000  0x00000000
+    0x80000001  sl 0  0x00000000  0x00000000  0x00000121  0x2c100800
+    0x80000002  sl 0  0x65746e49  0x2952286c  0x726f4320  0x4d542865
+    0x80000003  sl 0  0x35692029  0x3634312d  0x464b3030  0x00000000
+    0x80000004  sl 0  0x00000000  0x00000000  0x00000000  0x00000000   (all zero: unimplemented)
+    0x80000005  sl 0  0x00000000  0x00000000  0x00000000  0x00000000   (all zero: unimplemented)
+    0x80000006  sl 0  0x00000000  0x00000000  0x08007040  0x00000000
+    0x80000007  sl 0  0x00000000  0x00000000  0x00000000  0x00000100
+    0x80000008  sl 0  0x00003027  0x00000000  0x00000000  0x00000000
+  --------------------------------------------------------------------------
+  Rows enumerated: 43  (bounded table)
+  
+  [exit code 0]
+
+##### --features #####
+  TinyCPU v0.1.0-dev - Instruction Set Dependency Analysis
+  
+  # DEPENDENCY RULES
+  --------------------------------------------------------------------------
+  CAP      SOURCE       BIT MASK     USABILITY
+  --------------------------------------------------------------------------
+  MMX      0x00000001:0   0x00800000  SUPPORTED
+  SSE      0x00000001:0   0x02000000  SUPPORTED
+  SSE2     0x00000001:0   0x04000000  SUPPORTED
+  SSE3     0x00000001:0   0x00000001  SUPPORTED
+  SSSE3    0x00000001:0   0x00000200  SUPPORTED
+  SSE4.1   0x00000001:0   0x00080000  SUPPORTED
+  SSE4.2   0x00000001:0   0x00100000  SUPPORTED
+  AES-NI   0x00000001:0   0x02000000  SUPPORTED
+  POPCNT   0x00000001:0   0x00800000  SUPPORTED
+  AVX      0x00000001:0   0x10000000  SUPPORTED
+  AVX2     0x00000007:0   0x00000020  SUPPORTED
+  FMA      0x00000001:0   0x00001000  SUPPORTED
+  BMI1     0x00000007:0   0x00000008  SUPPORTED
+  BMI2     0x00000007:0   0x00000100  SUPPORTED
+  --------------------------------------------------------------------------
+  
+  # RULE DEFINITIONS
+  --------------------------------------------------------------------------
+    R1 GPR-only: L3 = L1
+    R3 XMM/no-OS-bit: L3 = L1
+    R2 AVX-state: L3 = L1 && OSXSAVE && (XCR0 & 0x6)==0x6
+  
+  Every verdict above is derived from the raw bit recorded in the
+  RAW EVIDENCE section of the deep report. Nothing is inferred from names.
+  
+  [exit code 0]

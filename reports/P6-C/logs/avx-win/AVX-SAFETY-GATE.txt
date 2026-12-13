@@ -1,0 +1,124 @@
+===========================================================================
+TinyCPU - AVX XGETBV safety-gate proof
+Started : 2026-12-13 16:36:56 +08:00
+===========================================================================
+
+NASM      : C:\Users\evangel\Tools\nasm-3.02\nasm-3.02\nasm.exe
+link.exe  : C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.52.37025\bin\Hostx64\x64\link.exe
+kernel32  : C:\Program Files (x86)\Windows Kits\10\Lib\10.0.26100.0\um\x64\kernel32.Lib
+
+-- Building fault-injected variant (-DTC_TEST_FORCE_NO_OSXSAVE) --
+  assembled cpuid.obj
+  assembled cpu_info.obj
+  assembled features.obj
+  assembled report.obj
+  assembled report5.obj
+  assembled report6.obj
+  assembled tui.obj
+  assembled tui_pages.obj
+  assembled win_term.obj
+  assembled win_output.obj
+  assembled main.obj
+  assembled cap_table.obj
+  assembled capability.obj
+  assembled cpuid_explore.obj
+  assembled win_args.obj
+  assembled environ_hv.obj
+  assembled win_environ.obj
+  assembled report_topo.obj
+  assembled topo_cpuid.obj
+  assembled topo_collect.obj
+  linked  E:\AI-Apps\TinyCPU\dist\selftest\tinycpu_noosxsave.exe (35840 bytes)
+
+-- Executing fault-injected variant --
+  exit code : 0
+  stdout:
+    | TinyCPU v0.1.0-dev
+    | Platform: Windows x86-64
+    | Execution Environment: Native Windows
+    | 
+    | CPU Vendor: GenuineIntel
+    | CPU Brand: Intel(R) Core(TM) i5-14600KF
+    | Family: 0x00000006 (6)
+    | Model: 0x000000b7 (183)
+    | Stepping: 0x00000001 (1)
+    | 
+    | CPUID Max Leaf (Basic): 0x00000020 (32)
+    | CPUID Max Leaf (Extended): 0x80000008 (2147483656)
+    | 
+    | Instruction Set:
+    | MMX: SUPPORTED
+    | SSE: SUPPORTED
+    | SSE2: SUPPORTED
+    | SSE3: SUPPORTED
+    | SSSE3: SUPPORTED
+    | SSE4.1: SUPPORTED
+    | SSE4.2: SUPPORTED
+    | AES-NI: SUPPORTED
+    | POPCNT: SUPPORTED
+    | AVX Hardware: SUPPORTED
+    | OSXSAVE: NOT_SUPPORTED
+    | AVX OS Enabled: NOT_AVAILABLE
+    | AVX Usable: NOT_SUPPORTED
+    | AVX2 Hardware: SUPPORTED
+    | AVX2: NOT_SUPPORTED
+    | FMA: NOT_SUPPORTED
+    | BMI1: SUPPORTED
+    | BMI2: SUPPORTED
+
+[PASS] G1 - Process survived with injected OSXSAVE=NOT_SUPPORTED
+       exit code = 0 (0xC000001D would mean #UD) 
+[PASS] G2 - Full report still emitted
+       keys parsed = 28
+[PASS] G3 - AVX OS Enabled = NOT_AVAILABLE (XGETBV not consulted)
+       AVX OS Enabled = 'NOT_AVAILABLE'
+[PASS] G4 - AVX Usable = NOT_SUPPORTED despite hardware support
+       AVX Hardware = 'SUPPORTED', AVX Usable = 'NOT_SUPPORTED'
+[PASS] G5 - AVX2 degrades to NOT_SUPPORTED when AVX not usable
+       AVX2 Hardware = 'SUPPORTED', AVX2 = 'NOT_SUPPORTED'
+[PASS] G6 - FMA degrades to NOT_SUPPORTED when AVX not usable
+       FMA = 'NOT_SUPPORTED'
+[PASS] G7 - BMI1/BMI2 unaffected by AVX state gate
+       BMI1 = 'SUPPORTED', BMI2 = 'SUPPORTED'
+
+-- Instruction-level check (ndisasm) --
+  .text size        : 22528 bytes
+  XGETBV occurrences: 1
+    0000001A  0F01D0            xgetbv
+      ctx: 00000000  53                push rbx
+      ctx: 00000001  89C8              mov eax,ecx
+      ctx: 00000003  89D1              mov ecx,edx
+      ctx: 00000005  0FA2              cpuid
+      ctx: 00000007  418900            mov [r8],eax
+      ctx: 0000000A  41895804          mov [r8+0x4],ebx
+      ctx: 0000000E  41894808          mov [r8+0x8],ecx
+      ctx: 00000012  4189500C          mov [r8+0xc],edx
+      ctx: 00000016  5B                pop rbx
+      ctx: 00000017  C3                retq
+      ctx: 00000018  31C9              xor ecx,ecx
+  .text section RVA        : 0x1000
+  tc_xgetbv (wrapper)      : .text+0x18
+  .skip_xgetbv (guard tgt) : .text+0x484
+  .after_xgetbv            : .text+0x498
+  XGETBV at .text+0x1a inside wrapper range [0x18,0x20) : True
+  call to wrapper at .text+0x424 : {1}
+  guard before call : jnz at .text+0x422 -> 0x484 (past call end 0x429)
+[PASS] G8 - XGETBV reachable only through an OSXSAVE-guarded call
+       XGETBV count=1; XGETBV inside wrapper=True; guard=jnz at .text+0x422 -> 0x484 (past call end 0x429)
+
+-- Summary --
+  G1   PASS   Process survived with injected OSXSAVE=NOT_SUPPORTED
+  G2   PASS   Full report still emitted
+  G3   PASS   AVX OS Enabled = NOT_AVAILABLE (XGETBV not consulted)
+  G4   PASS   AVX Usable = NOT_SUPPORTED despite hardware support
+  G5   PASS   AVX2 degrades to NOT_SUPPORTED when AVX not usable
+  G6   PASS   FMA degrades to NOT_SUPPORTED when AVX not usable
+  G7   PASS   BMI1/BMI2 unaffected by AVX state gate
+  G8   PASS   XGETBV reachable only through an OSXSAVE-guarded call
+
+RESULT: AVX SAFETY GATE PROVEN
+Finished: 2026-12-13 16:37:01 +08:00
+
+NOTE: dist\selftest\tinycpu_noosxsave.exe is a TEST ARTIFACT only.
+      It is built with -DTC_TEST_FORCE_NO_OSXSAVE and must never ship.
+      The release artifact dist\tinycpu.exe is built without that symbol.

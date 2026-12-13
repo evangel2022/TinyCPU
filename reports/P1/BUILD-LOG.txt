@@ -1,0 +1,44 @@
+===========================================================================
+TinyCPU build
+Started : 2026-12-12 19:22:20 +08:00
+Project : E:\AI-Apps\TinyCPU
+===========================================================================
+
+-- Clean requested --
+removed: cpu_info.obj
+removed: cpuid.obj
+removed: features.obj
+removed: main.obj
+removed: report.obj
+removed: win_output.obj
+
+-- Toolchain --
+Visual Studio      : C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools
+MSVC toolset       : 14.52.37025
+Windows SDK        : 10.0.26100.0
+SDK lib (um\x64)   : C:\Program Files (x86)\Windows Kits\10\Lib\10.0.26100.0\um\x64
+
+Linker             : C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.52.37025\bin\Hostx64\x64\link.exe (link.exe)
+
+-- Step 1: NASM assemble (win64 COFF) --
+  OK  cpuid.obj  (830 bytes)
+  OK  cpu_info.obj  (3582 bytes)
+  OK  features.obj  (7095 bytes)
+  OK  report.obj  (10679 bytes)
+  OK  win_output.obj  (3971 bytes)
+  OK  main.obj  (1961 bytes)
+
+-- Step 2: link (PE32+, no CRT) --
+  C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.52.37025\bin\Hostx64\x64\link.exe /nologo /subsystem:console /machine:x64 /entry:tc_entry /nodefaultlib /out:E:\AI-Apps\TinyCPU\dist\tinycpu.exe /map:E:\AI-Apps\TinyCPU\build\tinycpu.map /DEBUG:NONE /OPT:REF /OPT:ICF E:\AI-Apps\TinyCPU\build\cpuid.obj E:\AI-Apps\TinyCPU\build\cpu_info.obj E:\AI-Apps\TinyCPU\build\features.obj E:\AI-Apps\TinyCPU\build\report.obj E:\AI-Apps\TinyCPU\build\win_output.obj E:\AI-Apps\TinyCPU\build\main.obj C:\Program Files (x86)\Windows Kits\10\Lib\10.0.26100.0\um\x64\kernel32.Lib
+  OK  tinycpu.exe  (6144 bytes)
+  SHA256: 63EE3EA3E7E0AFE68339B3FDB62F93BBBA2E47309AF03CA0FC613371D172B46D
+
+-- PE summary --
+  Machine       : 0x8664
+  Magic         : 0x020b
+  Subsystem     : 3 (WINDOWS_CUI)
+  ImageBase     : 0x140000000
+  EntryPointRVA : 0x00001cf0
+
+BUILD SUCCESS
+Finished: 2026-12-12 19:22:21 +08:00

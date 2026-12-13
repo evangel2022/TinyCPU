@@ -1,0 +1,45 @@
+TINYCPU - P2 - WINDOWS / WSL INFORMATION
+Generated: 2026-12-12 19:15:02 +08:00
+========================================================================
+
+WINDOWS HOST
+  Caption            : Microsoft Windows 11 企业版
+  Version            : 10.0.26300
+  BuildNumber        : 26300
+  OSArchitecture     : 64 位
+  PROCESSOR_ARCH     : AMD64
+
+WSL (wsl --version)
+  WSL 版本: 3.0.5.0
+  内核版本: 6.18.58.1-1
+  WSLg 版本: 1.0.79
+  MSRDC 版本: 1.2.7391
+  Direct3D 版本: 1.611.1-81528511
+  DXCore 版本: 10.0.26100.1-240331-1435.ge-release
+  Windows 版本: 10.0.26300.10251
+
+WSL DISTRIBUTION REGISTRATION (wsl --list --verbose)
+    NAME              STATE           VERSION
+  * docker-desktop    Stopped         2
+    Ubuntu-20.04      Running         2
+
+LxSS REGISTRY STATE (HKCU:\Software\Microsoft\Windows\CurrentVersion\Lxss)
+  Name             Version  DefaultUid  Flags  State
+  docker-desktop   2        0           15     1
+  Ubuntu-20.04     2        1000        15     1
+  State 1 = not running; State 2 = running
+
+EXISTING .wslconfig (READ ONLY - NOT MODIFIED)
+  [wsl2]
+  networkingMode=mirrored
+
+PROJECT DIRECTORY
+  Path exists        : True
+  Files (recursive)  : 39
+  Total bytes        : 290759
+  dist\tinycpu.exe   : 4038D8EE08939F7B36378987F4AAEBAA70ADE4CD4FF85C514B01DAF492DAF234
+
+WSL START ACTION (authorized by taskbook section 2 item 2)
+  Command            : wsl -d Ubuntu-20.04 --exec /bin/sh -c '...'
+  Result             : distro started, exited 0, STATE = Running / VERSION 2
+  No configuration was modified to start it.

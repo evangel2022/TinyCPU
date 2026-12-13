@@ -1,0 +1,51 @@
+TINYCPU P6-A - environment identity + rule integrity (Windows)
+Timestamp : 2026-12-13 09:42:57 +08:00
+Exe       : E:\AI-Apps\TinyCPU\dist\p6b\windows-x86_64\tinycpu.exe
+SHA256    : E60F90642246D4E4165C1E4F174D28F77BF06A43DCD94B06A837CB7AF8D75C27
+Size      : 32256 bytes
+========================================================================
+
+-- A. Legacy CLI compatibility --
+[PASS] RUN     A1    Classic CLI is still exactly 32 lines
+                 32 lines, raw 660 bytes
+[PASS] RUN     A2    Classic CLI is byte-identical to the P5.2 binary
+                 P5.2 660 bytes vs P6-A 660 bytes
+[PASS] RUN     A3    Classic CLI contains no ANSI control bytes
+
+-- B. Environment identity: DETECTED, not hardcoded --
+[PASS] RUN     B1    Execution Environment line is present
+                 'Execution Environment: Native Windows'
+[PASS] STATIC  B2    Old hardcoded string "Windows 11 x64" is gone from the binary
+[PASS] STATIC  B3    Old hardcoded string "Physical host (no hypervisor-detectable guest)" is gone
+[PASS] RUN     B4    OS identity was actually detected (TUI/OS row reports a build number)
+                 verified through the TUI check below and the environment log
+
+-- C. Hypervisor detection semantics --
+[PASS] RUN     C1    Report states the detected virtualization status
+                   Virtualisation: Hypervisor present (CPUID.1:ECX[31]=1)
+[PASS] RUN     C2    Report states the detected OS identity (not a constant)
+[PASS] RUN     C3    Report does not claim "physical host"
+
+-- D. Rule integrity (L2R_UNSET sweep) --
+[PASS] RUN     D1    All 14 capability rows carry an L2 reason
+                 14 rows parsed
+[PASS] RUN     D2    No capability reports UNSET as its reason
+                 0 UNSET rows
+
+-- E. Unknown-rule rejection (fault injection) --
+[PASS] INJECT  E1    Injected bad-rule variant built successfully
+[PASS] INJECT  E2    Unknown rule id is NOT silently treated as RULE_BIT_ONLY
+                 MMX row: 'MMX             SUPPORTED       NOT_AVAILABLE   NOT_AVAILABLE   UNSET'
+[PASS] INJECT  E3    Process survives the unknown rule (no crash)
+                 exit code 0
+
+-- F. Sources still contain no hardcoded identity constants --
+[PASS] STATIC  F1    main.asm no longer defines a hardcoded OS version string
+[PASS] STATIC  F2    main.asm no longer asserts a physical host in code
+[PASS] STATIC  F3    linux_main.asm no longer defines a hardcoded distro string
+[PASS] STATIC  F4    capability.asm dispatches RULE_BIT_ONLY explicitly (no fall-through)
+[PASS] STATIC  F5    capability.asm explicitly rejects unknown rule ids
+
+-- Summary --
+PASS: 20   FAIL: 0
+RESULT: PASS

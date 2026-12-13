@@ -1,0 +1,335 @@
+TINYCPU P4.1 - Windows TUI verification
+Timestamp : 2026-12-12 20:41:29 +08:00
+Exe       : E:\AI-Apps\TinyCPU\dist\p4.1\windows-x86_64\tinycpu.exe
+SHA256    : 296DD052670C42D984480C9AED5178A06F0CCD62EC7FD7BF674A302A00DDF876
+Idle window: 30 s
+Cores seen : 20
+========================================================================
+
+[PASS] C0    Harness owns a fresh console
+           AllocConsole=True outMode=0x0003 inMode=0x01F7
+-- 1. Idle CPU (single-core basis) --
+[PASS] P1    TUI started and stays alive
+           pid=6496
+
+----- screen at startup -----
+  |  Overview1  Features2  CPUID3  System4  Export5                                                     ⋀菩
+  | CPU Overview----------------------------------------------------------                              ⋀菩
+  | > CPU Vendor: GenuineIntel                                                                          ⋀菩
+  |   CPU Brand:     Intel(R) Core(TM) i5-14600KF                                                       ⋀菩
+  |   Family:        0x00000006 (6)                                                                     
+  |   Model:         0x000000b7 (183)                                                                   
+  |   Stepping:      0x00000001 (1)                                                                     
+  |   Architecture:  x86-64 (AMD64)                                                                     
+  |   CPUID:         max basic 0x20   max ext 0x80000008                                                
+  |   Environment:   Windows 11 x64  /  Execution Environment: Native Windows                           
+  |                                                                                                     
+  |                                                                                                     
+  |                                                                                                     
+  |                                                                                                     �츼
+  |                                                                                                     �츼
+  |                                                                                                     �츼
+  | 
+  | 
+  | 
+  | 
+  | 
+  |                                                                                                     �츼
+  |                                                                                                     �츼
+  |                                                                                                     �츼
+  |                                                                                                     �츼
+  |                                                                                                     �츼
+  |                                                                                                     �츼
+  |                                                                                                     �츼
+  | Up/Down  Left/Right page  1-5 jump  Tab  Enter  R redetect  F1 help  Esc back  Q quit               �츼
+  | 
+  | 
+-----------------------------
+
+  wall elapsed        : 30,015 ms
+  process CPU time    : 94 ms
+  CPU% (single core)  : 0.312 %
+  threads             : 1
+
+[PASS] P2    Idle screen still shows the Overview page (no redraw damage)
+           screen unchanged after idle
+[PASS] P3    Idle CPU below 1% single core
+           CPU% = 0.312
+
+-- 2. Five pages --
+[PASS] P4    Overview page renders
+           sought 'CPU Overview'
+      --- Overview page ---
+      |  Overview1  Features2  CPUID3  System4  Export5                                                     U9
+      | CPU Overview----------------------------------------------------------                              U9
+      | > CPU Vendor: GenuineIntel                                                                          U9
+      |   CPU Brand:     Intel(R) Core(TM) i5-14600KF                                                       U9
+      |   Family:        0x00000006 (6)                                                                     U9
+      |   Model:         0x000000b7 (183)                                                                   U9
+      |   Stepping:      0x00000001 (1)                                                                     U9
+      |   Architecture:  x86-64 (AMD64)                                                                     U9
+      |   CPUID:         max basic 0x20   max ext 0x80000008                                                U9
+      |   Environment:   Windows 11 x64  /  Execution Environment: Native Windows                           U9
+      |                                                                                                     U9
+      |                                                                                                     U9
+      |                                                                                                     U9
+      |                                                                                                     U9
+      |                                                                                                     U9
+      |                                                                                                     U9
+      | Up/Down  Left/Right page  1-5 jump  Tab  Enter  R redetect  F1 help  Esc back  Q quit               
+[PASS] P5    Features page renders
+           sought 'Instruction Set Capabilities'
+      --- Features page ---
+      |  Overview1  Features2  CPUID3  System4  Export5                                                     UV
+      | Instruction Set Capabilities--------------------------------------------------                      UV
+      |      FEATURE          STATE                                                                         UV
+      | > SSE                 SUPPORTED                                                                     UV
+      |   SSE2                      SUPPORTED                                                               UV
+      |   SSE3                      SUPPORTED                                                               UV
+      |   SSSE3                     SUPPORTED                                                               UV
+      |   SSE4.1                    SUPPORTED                                                               UV
+      |   SSE4.2                    SUPPORTED                                                               UV
+      |   AES-NI                    SUPPORTED                                                               UV
+      |   AVX (usable)              SUPPORTED                                                               UV
+      |   AVX2                      SUPPORTED                                                               UV
+      |   FMA                       SUPPORTED                                                               UV
+      |   BMI1                      SUPPORTED                                                               UV
+      |   BMI2                      SUPPORTED                                                               UV
+      |   MMX                       SUPPORTED                                                               UV
+      |   POPCNT                    SUPPORTED                                                               
+      | Up/Down  Left/Right page  1-5 jump  Tab  Enter  R redetect  F1 help  Esc back  Q quit               
+[PASS] P6    CPUID Explorer page renders
+           sought 'CPUID Explorer'
+      --- CPUID Explorer page ---
+      |  Overview1  Features2  CPUID3  System4  Export5                                                     Us
+      | CPUID Explorer----------------------------------------------------------------------                Us
+      |      LEAF      SL   EAX        EBX        ECX        EDX                                            Us
+      | > 0x00000000  sl 0  0x00000020  0x756e6547  0x6c65746e  0x49656e69                                  Us
+      |   0x00000001  sl 0  0x000b0671  0x10800800  0xfffaf38b  0xbfcbfbff                                  Us
+      |   0x00000002  sl 0  0x00feff01  0x000000f0  0x00000000  0x00000000                                  Us
+      |   0x00000003  sl 0  0x00000000  0x00000000  0x00000000  0x00000000                                  Us
+      |   0x00000004  sl 0  0xfc004121  0x02c0003f  0x0000003f  0x00000000                                  Us
+      |   0x00000005  sl 0  0x00000040  0x00000040  0x00000003  0x00002020                                  Us
+      |   0x00000006  sl 0  0x009f8ff3  0x00000002  0x00000409  0x00020003                                  Us
+      |   0x00000007  sl 0  0x00000002  0x239c27a9  0x184007a4  0xbc18c410                                  Us
+      |   0x00000008  sl 0  0x00000000  0x00000000  0x00000000  0x00000000                                  Us
+      |   0x00000009  sl 0  0x00000000  0x00000000  0x00000000  0x00000000                                  Us
+      |   0x0000000a  sl 0  0x07300605  0x00000000  0x00000007  0x00008603                                  Us
+      |   0x0000000b  sl 0  0x00000001  0x00000002  0x00000100  0x00000010                                  Us
+      |   0x0000000c  sl 0  0x00000000  0x00000000  0x00000000  0x00000000                                  Us
+      |   0x0000000d  sl 0  0x00000007  0x00000340  0x00000340  0x00000000                                  
+      |   0x0000000e  sl 0  0x00000000  0x00000000  0x00000000  0x00000000                                  
+      |   0x0000000f  sl 0  0x00000000  0x00000000  0x00000000  0x00000000                                  
+      |   0x00000010  sl 0  0x00000000  0x00000000  0x00000000  0x00000000                                  
+      |   0x00000011  sl 0  0x00000000  0x00000000  0x00000000  0x00000000                                  
+      |   0x00000012  sl 0  0x00000000  0x00000000  0x00000000  0x00000000                                  
+      |   0x00000013  sl 0  0x00000000  0x00000000  0x00000000  0x00000000                                  
+      |   0x00000014  sl 0  0x00000001  0x0000005f  0x00000007  0x00000000                                  
+      |   0x00000015  sl 0  0x00000002  0x000000b6  0x0249f000  0x00000000                                  
+      |   0x00000016  sl 0  0x00000000  0x00000000  0x00000000  0x00000000                                  
+      | Only leaves within CPUID.0 / CPUID.0x80000000 max-leaf are read.                                    
+      | Up/Down  Left/Right page  1-5 jump  Tab  Enter  R redetect  F1 help  Esc back  Q quit               
+[PASS] P7    System page renders
+           sought 'System & Environment'
+      --- System page ---
+      |  Overview1  Features2  CPUID3  System4  Export5                                                     U
+      | System & Environment------------------------------------------------                                U
+      | > OS:  Windows 11 x64                                                                               U
+      |   Platform:      Windows x86-64                                                                     U
+      |   Environment:   Native Windows                                                                     U
+      |   Virtualisation: Physical host (no hypervisor-detectable guest)                                    U
+      |   Architecture:  x86-64 (AMD64)                                                                     U
+      |   Terminal Size: 100x30 cells                                                                       U
+      |   Interaction:   Interactive TUI                                                                    辠␅
+      |                                                                                                     辠␅
+      | CPU data reflects what this process is shown, not necessarily bare metal.                           辠␅
+      |                                                                                                     辠␅
+      |                                                                                                     辠␅
+      |                                                                                                     辠␅
+      |                                                                                                     辠␅
+      |                                                                                                     辠␅
+      |                                                                                                     
+      |                                                                                                     
+      |                                                                                                     
+      |                                                                                                     
+      |                                                                                                     
+      |                                                                                                     
+      |                                                                                                     
+      |                                                                                                     
+      |                                                                                                     
+      |                                                                                                     
+      |                                                                                                     
+      |                                                                                                     
+      | Up/Down  Left/Right page  1-5 jump  Tab  Enter  R redetect  F1 help  Esc back  Q quit               
+      |                                                                                                     
+[PASS] P8    Export page renders
+           sought 'Export Diagnostic Report'
+      --- Export page ---
+      |  Overview1  Features2  CPUID3  System4  Export5                                                     U­
+      | Export Diagnostic Report--------------------------------------------------                          U­
+      | > Action: Write plain-text diagnostic report                                                        U­
+      |   Target Path:   E:\\AI-Apps\\TinyCPU\\tinycpu-report.txt                                           U­
+      |                                                                                                     U­
+      | Writes a plain-text report. Existing files are never overwritten.                                   U­
+      | Select 'Action' and press Enter to write it.                                                        U­
+      |                                                                                                     U­
+      |                                                                                                     辠␅
+      |                                                                                                     辠␅
+      |                                                                                                     辠␅
+      |                                                                                                     辠␅
+      |                                                                                                     辠␅
+      |                                                                                                     辠␅
+      |                                                                                                     辠␅
+      |                                                                                                     辠␅
+      |                                                                                                     
+      |                                                                                                     
+      |                                                                                                     
+      |                                                                                                     
+      |                                                                                                     
+      |                                                                                                     
+      |                                                                                                     
+      |                                                                                                     
+      |                                                                                                     
+      |                                                                                                     
+      |                                                                                                     
+      |                                                                                                     
+      | Up/Down  Left/Right page  1-5 jump  Tab  Enter  R redetect  F1 help  Esc back  Q quit               
+      |                                                                                                     
+
+-- 3. Keyboard actions --
+[PASS] K1    1-5 jump to Features
+           key=2
+[PASS] K2    DOWN moves selection
+           key=DOWN
+[PASS] K3    UP moves selection back
+           key=UP
+[PASS] K4    RIGHT advances page
+           key=RIGHT
+[PASS] K5    LEFT goes back a page
+           key=LEFT
+[PASS] K6    TAB advances page
+           key=TAB
+[PASS] K7    F1 opens help
+           key=F1
+[PASS] K8    Esc closes help
+           key=ESC
+[PASS] K9    1 returns to Overview
+           key=1
+[PASS] K10   R re-detects CPU
+           key=R
+[PASS] K11   Enter opens help
+           key=ENTER
+[PASS] K12   Shift+Tab goes back a page (wraps to Export)
+           screen has Export page: True
+      screen after Shift+Tab:
+      |  Overview1  Features2  CPUID3  System4  Export5                                                     UȺ
+      | Export Diagnostic Report--------------------------------------------------                          UȺ
+      | > Action: Write plain-text diagnostic report                                                        UȺ
+      |   Target Path:   E:\\AI-Apps\\TinyCPU\\tinycpu-report.txt                                           UȺ
+      |                                                                                                     UȺ
+      | Writes a plain-text report. Existing files are never overwritten.                                   UȺ
+      | Select 'Action' and press Enter to write it.                                                        UȺ
+      |                                                                                                     UȺ
+      |                                                                                                     UȺ
+      |                                                                                                     UȺ
+      |                                                                                                     UȺ
+      |                                                                                                     UȺ
+      |                                                                                                     UȺ
+      |                                                                                                     UȺ
+      |                                                                                                     UȺ
+      |                                                                                                     UȺ
+      | Up/Down  Left/Right page  1-5 jump  Tab  Enter  R redetect  F1 help  Esc back  Q quit               
+[PASS] K13   Q quits the TUI
+           exited=True code=0x00000000
+[PASS] K14   Exit code is 0
+           code=0x00000000
+
+-- 4. Console mode restore --
+  output mode before : 0x0007
+  output mode after  : 0x0007
+  input  mode before : 0x0089
+  input  mode after  : 0x0089
+  cursor visible     : 1
+[PASS] R1    Console output mode restored after Q
+           before=0x0007 after=0x0007
+[PASS] R2    Console input mode restored after Q
+           before=0x0089 after=0x0089
+
+-- 5. Window resize --
+[PASS] Z1    Enlarge to 120x40 redraws correctly after repaint
+           resize=True overview=True
+[PASS] Z2    Shrink to 70x20 still renders (no crash)
+           alive=True hasOverview=False
+[PASS] Z3    Under-size terminal (50x12) shows a size hint
+           hint=True alive=True
+      | Terminal too small: 50x12  - need at least 60x16  2⌨
+      | Enlarge the window to use the interactive console.
+      |  Press Q to quit.
+[PASS] Z4    Rapid consecutive resizes do not crash
+           alive=True
+  CPU during 5 resizes over 2,066 ms: 0 ms => 0.00 %
+[PASS] Z5    No sustained redraw storm during resizing
+           CPU% = 0.00
+
+-- 6. Export overwrite protection --
+[PASS] E1    Export creates the report file
+           path=E:\AI-Apps\TinyCPU\tinycpu-report.txt size=593 bytes
+[PASS] E2    Second export is refused (file unchanged)
+           hash unchanged = True
+[PASS] E3    Refusal is reported to the user
+           status mentions refusal = True
+      |  Overview1  Features2  CPUID3  System4  Export5                                                     6˴
+      | Export Diagnostic Report--------------------------------------------------                          6˴
+      | > Action: Write plain-text diagnostic report                                                        6˴
+      |   Target Path:   E:\\AI-Apps\\TinyCPU\\tinycpu-report.txt                                           6˴
+      |                                                                                                     6˴
+      | Last export: FAILED (see the status line)                                                           6˴
+      | Writes a plain-text report. Existing files are never overwritten.                                   6˴
+      | Select 'Action' and press Enter to write it.                                                        6˴
+      |                                                                                                     6˴
+      |                                                                                                     6˴
+      |                                                                                                     6˴
+      |                                                                                                     6˴
+      |                                                                                                     6˴
+      |                                                                                                     6˴
+      |                                                                                                     6˴
+      |                                                                                                     6˴
+      | Refused: target file already exists (not overwritten).                                              
+
+-- Summary --
+  C0    PASS   Harness owns a fresh console
+  P1    PASS   TUI started and stays alive
+  P2    PASS   Idle screen still shows the Overview page (no redraw damage)
+  P3    PASS   Idle CPU below 1% single core
+  P4    PASS   Overview page renders
+  P5    PASS   Features page renders
+  P6    PASS   CPUID Explorer page renders
+  P7    PASS   System page renders
+  P8    PASS   Export page renders
+  K1    PASS   1-5 jump to Features
+  K2    PASS   DOWN moves selection
+  K3    PASS   UP moves selection back
+  K4    PASS   RIGHT advances page
+  K5    PASS   LEFT goes back a page
+  K6    PASS   TAB advances page
+  K7    PASS   F1 opens help
+  K8    PASS   Esc closes help
+  K9    PASS   1 returns to Overview
+  K10   PASS   R re-detects CPU
+  K11   PASS   Enter opens help
+  K12   PASS   Shift+Tab goes back a page (wraps to Export)
+  K13   PASS   Q quits the TUI
+  K14   PASS   Exit code is 0
+  R1    PASS   Console output mode restored after Q
+  R2    PASS   Console input mode restored after Q
+  Z1    PASS   Enlarge to 120x40 redraws correctly after repaint
+  Z2    PASS   Shrink to 70x20 still renders (no crash)
+  Z3    PASS   Under-size terminal (50x12) shows a size hint
+  Z4    PASS   Rapid consecutive resizes do not crash
+  Z5    PASS   No sustained redraw storm during resizing
+  E1    PASS   Export creates the report file
+  E2    PASS   Second export is refused (file unchanged)
+  E3    PASS   Refusal is reported to the user
+
+PASS: 33   FAIL: 0
+RESULT: PASS

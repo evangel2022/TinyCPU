@@ -1,0 +1,31 @@
+TinyCPU v0.1.0-dev - Instruction Set Dependency Analysis
+
+# DEPENDENCY RULES
+--------------------------------------------------------------------------
+CAP      SOURCE       BIT MASK     USABILITY
+--------------------------------------------------------------------------
+MMX      0x00000001:0   0x00800000  SUPPORTED
+SSE      0x00000001:0   0x02000000  SUPPORTED
+SSE2     0x00000001:0   0x04000000  SUPPORTED
+SSE3     0x00000001:0   0x00000001  SUPPORTED
+SSSE3    0x00000001:0   0x00000200  SUPPORTED
+SSE4.1   0x00000001:0   0x00080000  SUPPORTED
+SSE4.2   0x00000001:0   0x00100000  SUPPORTED
+AES-NI   0x00000001:0   0x02000000  SUPPORTED
+POPCNT   0x00000001:0   0x00800000  SUPPORTED
+AVX      0x00000001:0   0x10000000  SUPPORTED
+AVX2     0x00000007:0   0x00000020  SUPPORTED
+FMA      0x00000001:0   0x00001000  SUPPORTED
+BMI1     0x00000007:0   0x00000008  SUPPORTED
+BMI2     0x00000007:0   0x00000100  SUPPORTED
+--------------------------------------------------------------------------
+
+# RULE DEFINITIONS
+--------------------------------------------------------------------------
+  R1 GPR-only: L3 = L1
+  R3 MMX-state: L3 = L1 (CR0.EM/CR0.TS, no OSFXSR)
+  R4 XMM-state: L3 = L1 (CR0.EM + CR4.OSFXSR)
+  R2 AVX-state: L3 = L1 && OSXSAVE && (XCR0 & 0x6)==0x6
+
+Every verdict above is derived from the raw bit recorded in the
+RAW EVIDENCE section of the deep report. Nothing is inferred from names.

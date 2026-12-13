@@ -1,0 +1,13 @@
+ Overview1  Features2  CPUID3  System4  Topology5  Export6
+Export Diagnostic Report--------------------------------------------------
+> Action: Write plain-text diagnostic report
+  Target Path:   tinycpu-report.txt
+Writes a plain-text report. Existing files are never overwritten.
+Select 'Action' and press Enter to write it.
+Report preview (written file contains):
+  + identity, 3-layer matrix, raw evidence, XSAVE block
+  AVX L1 hardware  : SUPPORTED
+  AVX L2 OS enabled: SUPPORTED
+  AVX L3 usable    : SUPPORTED
+  XCR0             : 0x00000007
+Up/Down  Left/Right page  1-6 jump  Tab  Enter  R redetect  F1 help  Esc back  Q quit

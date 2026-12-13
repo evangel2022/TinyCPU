@@ -1,0 +1,64 @@
+TINYCPU P6-B - INJECTION suite (deterministic CPUID double)
+Timestamp : 2026-12-13 18:43:24 +08:00
+Double    : src/topo_inject.asm    (assembled with -DTCP_BUILD_TEST_DOUBLE)
+Table     : tests/topo_inject_stub.asm  (rewritten per case)
+Collector : src/topo_collect.asm  (unmodified production code)
+Printer   : src/report_topo.asm   (unmodified production code)
+Test dir  : E:\AI-Apps\TinyCPU\build\p6b\inj
+========================================================================
+
+release objects: 21/21   double: ok
+
+-- Topology --
+[PASS] INJECT T1   0x1F available -> source 0x1F, two levels captured
+                       Source leaf   : CPUID leaf 0x1F (V2 extended topology) / 0    SMT            2           1         0x00000000 / 1    CORE           20          7         0x00000000
+[PASS] INJECT T2   0x1F unavailable -> falls back to leaf 0x0B
+                       Source leaf   : CPUID leaf 0x0B (V1 fallback; 0x1F unavailable)
+[PASS] INJECT T3   both leaves unavailable -> NOT_AVAILABLE (no fabricated numbers)
+                       Topology: NOT_AVAILABLE
+[PASS] INJECT T4   multi-subleaf walk captures every level (more than subleaf 0)
+                     2 rows
+[PASS] INJECT T5   unrecognised level type is shown as UNKNOWN-TYPE, never coerced
+                     0    SMT            2           1         0x00000000 / 1    UNKNOWN-TYPE   20          9         0x00000000
+[PASS] INJECT T6   subleaf cap enforced: rows never exceed TCP_MAX_TOPO_ROWS (16)
+                     10 rows emitted, exit=0
+[PASS] INJECT T7   duplicate levels do not loop forever (process terminates)
+                     exit=0
+[PASS] INJECT T8   all-zero first subleaf terminates cleanly
+                     exit=0
+
+-- Cache --
+[PASS] INJECT C1   multi-level cache enumerated (4 levels)
+                     4 rows
+[PASS] INJECT C2   cache sizes match the CPUID formula exactly
+                     49152B, 32768B, 2097152B, 25165824B
+[PASS] INJECT C3   cache type 0 terminates the enumeration (no phantom 5th row)
+[PASS] INJECT C4   DATA / INSTRUCTION / UNIFIED all distinguished
+[PASS] INJECT C5   unrecognised cache type is shown as UNKNOWN-CACHETYPE, never coerced
+                     0    UNKNOWN-CACHETYPE49152B          12x64       0
+[PASS] INJECT C6   no cache information -> NOT_AVAILABLE
+                       Cache   : NOT_AVAILABLE
+[PASS] INJECT C7   leaf 0x04 above declared max basic is never queried
+                     max=0x2 forces refusal
+[PASS] INJECT C8   size arithmetic overflow prints "undefined", not a bogus byte count
+                     1    DATA           undefined         1024x4096   0
+
+-- Hypervisor --
+[PASS] INJECT H1   present bit set + usable vendor -> DETECTED with 4CC
+                       State         : DETECTED /   Vendor (4CC)  : KVMKKKVMMKKV /   NOTE: the vendor string above is RAW IDENTIFICATION EVIDENCE only. It is not
+[PASS] INJECT H2   present bit clear -> NOT_DETECTED and the namespace is NOT read
+                       State         : NOT_DETECTED (no hypervisor-present signal; NOT a bare-metal claim) /   Max HV leaf   : 0x00000000
+[PASS] INJECT H3   present but unusable vendor -> HV_UNIDENTIFIED
+                       State         : HV_UNIDENTIFIED (present, vendor signature unusable)
+[PASS] INJECT H4   unprintable vendor 4CC -> HV_UNIDENTIFIED
+                       State         : HV_UNIDENTIFIED (present, vendor signature unusable)
+[PASS] INJECT H5   implausible namespace bound -> HV_UNIDENTIFIED (refuses to interpret)
+                       State         : HV_UNIDENTIFIED (present, vendor signature unusable)
+[PASS] INJECT H6   max basic leaf 0 -> UNKNOWN, nothing read
+                       State         : UNKNOWN /   Present bit   : CPUID.1:ECX[31] = 0
+
+-- Summary --
+injection checks: 22   PASS: 22   FAIL: 0
+Every check above ran against the UNMODIFIED production collector and printer,
+with only the CPUID provider replaced by the table-driven double.
+RESULT: PASS

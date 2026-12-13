@@ -1,0 +1,108 @@
+===========================================================================
+TinyCPU - AVX XGETBV safety-gate proof (Linux)
+Started : 2026-12-12 23:36:56 +0800
+===========================================================================
+
+nasm : /usr/bin/nasm -> NASM version 2.14.02
+ld   : /usr/bin/ld -> GNU ld (GNU Binutils for Ubuntu) 2.34
+
+-- Building fault-injected variant (-DTC_TEST_FORCE_NO_OSXSAVE) --
+  assembled cpuid.o
+  assembled cpu_info.o
+  assembled features.o
+  assembled report.o
+  assembled report5.o
+  assembled tui.o
+  assembled tui_pages.o
+  assembled linux_term.o
+  assembled linux_output.o
+  assembled linux_main.o
+  assembled cap_table.o
+  assembled capability.o
+  assembled cpuid_explore.o
+  assembled environ_hv.o
+  assembled linux_environ.o
+  linked tinycpu_noosxsave (65552 bytes)
+
+-- Executing fault-injected variant --
+  exit code : 0
+  stdout:
+    | TinyCPU v0.1.0-dev
+    | Platform: Linux x86-64
+    | Execution Environment: Linux
+    | 
+    | CPU Vendor: GenuineIntel
+    | CPU Brand: Intel(R) Core(TM) i5-14600KF
+    | Family: 0x00000006 (6)
+    | Model: 0x000000b7 (183)
+    | Stepping: 0x00000001 (1)
+    | 
+    | CPUID Max Leaf (Basic): 0x0000001c (28)
+    | CPUID Max Leaf (Extended): 0x80000008 (2147483656)
+    | 
+    | Instruction Set:
+    | MMX: SUPPORTED
+    | SSE: SUPPORTED
+    | SSE2: SUPPORTED
+    | SSE3: SUPPORTED
+    | SSSE3: SUPPORTED
+    | SSE4.1: SUPPORTED
+    | SSE4.2: SUPPORTED
+    | AES-NI: SUPPORTED
+    | POPCNT: SUPPORTED
+    | AVX Hardware: SUPPORTED
+    | OSXSAVE: NOT_SUPPORTED
+    | AVX OS Enabled: NOT_AVAILABLE
+    | AVX Usable: NOT_SUPPORTED
+    | AVX2 Hardware: SUPPORTED
+    | AVX2: NOT_SUPPORTED
+    | FMA: NOT_SUPPORTED
+    | BMI1: SUPPORTED
+    | BMI2: SUPPORTED
+
+-- Gate checks --
+[PASS] G1 - Process survived with injected OSXSAVE=NOT_SUPPORTED
+       exit code = 0 (132 would mean #UD -> SIGILL)
+[PASS] G2 - Full report still emitted
+       AVX Usable='NOT_SUPPORTED' AVX OS Enabled='NOT_AVAILABLE'
+[PASS] G3 - AVX OS Enabled = NOT_AVAILABLE (XGETBV not consulted)
+       got 'NOT_AVAILABLE'
+[PASS] G4 - AVX Usable = NOT_SUPPORTED despite hardware support
+       AVX Hardware='SUPPORTED' AVX Usable='NOT_SUPPORTED'
+[PASS] G5 - AVX2 degrades to NOT_SUPPORTED when AVX not usable
+       AVX2 Hardware='SUPPORTED' AVX2='NOT_SUPPORTED'
+[PASS] G6 - FMA degrades to NOT_SUPPORTED when AVX not usable
+       FMA='NOT_SUPPORTED'
+[PASS] G7 - BMI1/BMI2 unaffected by the AVX state gate
+       BMI1='SUPPORTED' BMI2='SUPPORTED'
+
+-- Instruction-level check (objdump) --
+  XGETBV instructions in binary : 1
+      40101a:	0f 01 d0             	xgetbv 
+  tc_xgetbv (wrapper)          : 0x0000000000401018
+  .skip_xgetbv (guard target)  : 0x0000000000401484
+  .after_xgetbv                : 0x0000000000401498
+  call to wrapper              : 401424:	e8 ef fb ff ff       	callq  401018 <tc_xgetbv>
+  call site address            : 0x401424
+  XGETBV instruction address   : 0x40101a (inside wrapper: PASS)
+  instruction before the call  : 401422:	75 60                	jne    401484 <tc_features_detect.skip_xgetbv>
+  branch target label          : <tc_features_detect.skip_xgetbv>
+  guard verdict                : PASS - conditional jump targets 0x401484, which skips the call at 0x401424 (call end 0x401429)
+[PASS] G8 - XGETBV reachable only through an OSXSAVE-guarded call
+       count=1 inside-wrapper=PASS guard=PASS
+
+-- Release artifact untouched --
+[PASS] G9 - Release binary built without the fault-injection define
+       release OSXSAVE='SUPPORTED' (host is OSXSAVE-capable => SUPPORTED expected)
+
+-- Summary --
+  PASS: 9    FAIL: 0
+
+RESULT: AVX SAFETY GATE PROVEN
+
+NOTE: /home/user/TinyCPU-P6A/out-selftest/tinycpu_noosxsave
+      is a TEST ARTIFACT built with -DTC_TEST_FORCE_NO_OSXSAVE.
+      It is kept outside dist/ and must never ship.
+      The release artifact is dist/linux-x86_64/tinycpu.
+
+Finished: 2026-12-12 23:36:57 +0800

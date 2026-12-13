@@ -1,0 +1,72 @@
+TINYCPU P6-B - INJECTION suite (deterministic CPUID double)
+Timestamp : 2026-12-13 16:33:05 +08:00
+Double    : src/topo_inject.asm    (assembled with -DTCP_BUILD_TEST_DOUBLE)
+Table     : tests/topo_inject_stub.asm  (rewritten per case)
+Collector : src/topo_collect.asm  (unmodified production code)
+Printer   : src/report_topo.asm   (unmodified production code)
+Test dir  : E:\AI-Apps\TinyCPU\build\p6b\inj
+========================================================================
+
+release objects: 18/18   double: ok
+
+-- Topology --
+[FAIL] INJECT T1   0x1F available -> source 0x1F, two levels captured
+[FAIL] INJECT T2   0x1F unavailable -> falls back to leaf 0x0B
+[FAIL] INJECT T3   both leaves unavailable -> NOT_AVAILABLE (no fabricated numbers)
+[FAIL] INJECT T4   multi-subleaf walk captures every level (more than subleaf 0)
+                     0 rows
+[FAIL] INJECT T5   unrecognised level type is shown as UNKNOWN-TYPE, never coerced
+[FAIL] INJECT T6   subleaf cap enforced: rows never exceed TCP_MAX_TOPO_ROWS (16)
+                     0 rows emitted, exit=
+[FAIL] INJECT T7   duplicate levels do not loop forever (process terminates)
+                     exit=
+[FAIL] INJECT T8   all-zero first subleaf terminates cleanly
+                     exit=
+
+-- Cache --
+[FAIL] INJECT C1   multi-level cache enumerated (4 levels)
+                     0 rows
+[FAIL] INJECT C2   cache sizes match the CPUID formula exactly
+[FAIL] INJECT C3   cache type 0 terminates the enumeration (no phantom 5th row)
+[FAIL] INJECT C4   DATA / INSTRUCTION / UNIFIED all distinguished
+[FAIL] INJECT C5   unrecognised cache type is shown as UNKNOWN-CACHETYPE, never coerced
+[FAIL] INJECT C6   no cache information -> NOT_AVAILABLE
+[FAIL] INJECT C7   leaf 0x04 above declared max basic is never queried
+                     max=0x2 forces refusal
+[FAIL] INJECT C8   size arithmetic overflow prints "undefined", not a bogus byte count
+
+-- Hypervisor --
+[FAIL] INJECT H1   present bit set + usable vendor -> DETECTED with 4CC
+[FAIL] INJECT H2   present bit clear -> NOT_DETECTED and the namespace is NOT read
+[FAIL] INJECT H3   present but unusable vendor -> HV_UNIDENTIFIED
+[FAIL] INJECT H4   unprintable vendor 4CC -> HV_UNIDENTIFIED
+[FAIL] INJECT H5   implausible namespace bound -> HV_UNIDENTIFIED (refuses to interpret)
+[FAIL] INJECT H6   max basic leaf 0 -> UNKNOWN, nothing read
+
+-- Summary --
+injection checks: 22   PASS: 0   FAIL: 22
+Every check above ran against the UNMODIFIED production collector and printer,
+with only the CPUID provider replaced by the table-driven double.
+  FAILED T1: 0x1F available -> source 0x1F, two levels captured
+  FAILED T2: 0x1F unavailable -> falls back to leaf 0x0B
+  FAILED T3: both leaves unavailable -> NOT_AVAILABLE (no fabricated numbers)
+  FAILED T4: multi-subleaf walk captures every level (more than subleaf 0)
+  FAILED T5: unrecognised level type is shown as UNKNOWN-TYPE, never coerced
+  FAILED T6: subleaf cap enforced: rows never exceed TCP_MAX_TOPO_ROWS (16)
+  FAILED T7: duplicate levels do not loop forever (process terminates)
+  FAILED T8: all-zero first subleaf terminates cleanly
+  FAILED C1: multi-level cache enumerated (4 levels)
+  FAILED C2: cache sizes match the CPUID formula exactly
+  FAILED C3: cache type 0 terminates the enumeration (no phantom 5th row)
+  FAILED C4: DATA / INSTRUCTION / UNIFIED all distinguished
+  FAILED C5: unrecognised cache type is shown as UNKNOWN-CACHETYPE, never coerced
+  FAILED C6: no cache information -> NOT_AVAILABLE
+  FAILED C7: leaf 0x04 above declared max basic is never queried
+  FAILED C8: size arithmetic overflow prints "undefined", not a bogus byte count
+  FAILED H1: present bit set + usable vendor -> DETECTED with 4CC
+  FAILED H2: present bit clear -> NOT_DETECTED and the namespace is NOT read
+  FAILED H3: present but unusable vendor -> HV_UNIDENTIFIED
+  FAILED H4: unprintable vendor 4CC -> HV_UNIDENTIFIED
+  FAILED H5: implausible namespace bound -> HV_UNIDENTIFIED (refuses to interpret)
+  FAILED H6: max basic leaf 0 -> UNKNOWN, nothing read
+RESULT: FAIL

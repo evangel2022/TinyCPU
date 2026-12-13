@@ -1,0 +1,57 @@
+TINYCPU - P4 - WINDOWS TUI PROBE (HONEST RESULT SUMMARY)
+Generated: 2026-12-12 20:15:14 +08:00
+==========================================================================
+
+WHAT WAS RUN
+  dist/p4/windows-x86_64/tinycpu.exe launched several ways across this session:
+    - piped stdout (CLI path)                    -> verified, classic CLI
+    - redirected stdout (CLI path)               -> verified, classic CLI
+    - stdin from a pipe (CLI path)               -> verified, classic CLI
+    - Start-Process (own console, TUI path)      -> process starts, stays alive
+    - CreateProcess(CREATE_NEW_CONSOLE)          -> process starts, stays alive
+    - sharing a parent console via inheritable   -> process starts, stays alive
+      CONIN\$/CONOUT\$ handles
+
+WHAT WAS OBSERVED (FACT)
+  * terr_available() correctly rejects every non-console case: with any
+    redirection the program produces the classic 32-line CLI report and exits 0
+    with no escape characters. This proves the capability probe works.
+  * Under a real console the TUI path is taken: the process does not exit.
+  * The TUI process consumed ~800 ms of CPU per 2 s of wall time while idle
+    (about 40% of one core). This is an open defect.
+  * Removing console output (TC_NO_EMIT) did not remove the CPU burn.
+  * Adding Sleep() on the empty-read path did not remove it.
+  * Polling GetNumberOfConsoleInputEvents before reading did not remove it.
+  * The Linux build of the SAME shared event loop uses 0 CPU ticks idle.
+
+WHAT COULD NOT BE VERIFIED HERE (NOT_VERIFIED)
+  * That the five TUI pages paint on screen in the Windows console.
+  * That keyboard navigation (arrows, 1-5, Tab, F1, Esc, R) responds.
+  * That pressing Q exits and restores the console mode.
+  * That a resize re-lays-out the window.
+  * That the Export action writes a report and refuses to overwrite.
+
+WHY (limits of this environment)
+  This DSH session has no interactive desktop console it can focus. Screen
+  scraping of a separate console window returned the window behind other
+  applications, and SendKeys cannot target a console owned by another
+  process. Attaching to the child console from a harness without its own
+  console yields stale std handles (GetConsoleMode fails), so injected
+  key records never reach the child's ReadConsoleInputW.
+
+DEFECTS FOUND AND FIXED WHILE PROBING (FACT)
+  1. INPUT_RECORD offsets: wVirtualKeyCode +10 (was +8), uChar +14 (was +12).
+     Symptom: arrows worked, printable keys (q) never registered.
+  2. ENABLE_PROCESSED_OUTPUT value: 0x0001 (code used 0x0008 = WINDOW_INPUT).
+     Symptom: newline handling wrong.
+  3. Alternate screen ?1049h: window displayed a blank main buffer.
+     Fix: removed; TUI draws on the visible buffer.
+  4. Non-key (resize/focus) events returned as redraw -> repaint storm.
+     Fix: consumed without forcing a redraw.
+
+DEFECT REMAINING (FACT, OPEN)
+  Idle CPU burn ~40% of one core while the TUI waits for input.
+  Not resolved within the scope of this task.
+
+CONCLUSION
+  The Windows TUI is NOT reported as passing. Only the Windows CLI is verified.

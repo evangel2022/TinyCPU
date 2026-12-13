@@ -1,0 +1,15 @@
+ Overview1  Features2  CPUID3  System4  Topology5  Export6
+System & Environment------------------------------------------------
+> OS:  Ubuntu 20.04.6 LTS
+  Platform:      Linux x86-64
+  Environment:   Linux
+  Virtualisation: Hypervisor present (CPUID.1:ECX[31]=1)
+  Architecture:  x86-64 (AMD64)
+  Terminal Size: 100x32 cells
+  Interaction:   Interactive TUI
+CPU data reflects what this process is shown, not necessarily bare metal.
+Detection scope of this build:
+  CPUID leaves queried : 0x0..0x0000001c  and 0x80000000..0x80000008
+  Instructions used    : CPUID and, only when OSXSAVE is set, XGETBV
+  Not detected         : cache/TLB, frequency, benchmark, AVX-512
+Up/Down  Left/Right page  1-6 jump  Tab  Enter  R redetect  F1 help  Esc back  Q quit

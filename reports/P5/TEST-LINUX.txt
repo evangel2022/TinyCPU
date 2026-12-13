@@ -1,0 +1,159 @@
+################################################################################
+# SUPERSEDED - DO NOT USE THIS FILE AS A P5 RESULT
+#
+# This file's ORIGINAL content (SHA256 C245F1257FB56C0CA0095B6168B7F5E3B6844516
+# 2C00A5174F3EBE5255C836D1, 5691 bytes) was overwritten on 2026-12-12 at about
+# 22:47 during P5.2 development, before the P5.2 suite's output path was made
+# configurable. Restoring the exact original bytes is impossible: the log embeds
+# a run timestamp and no copy exists.
+#
+# WHAT THE OUTPUT BELOW ACTUALLY IS
+#   The P5.2-era 52-check suite executed against the P5 binary
+#   (sha256 d6e401e3181ca7d93072541d24dcdb522af0578154620aeedae53cfc6c295d54).
+#   It therefore ends in "RESULT: FAIL" - NOT because P5 failed, but because the
+#   newer suite asserts P5.2 behaviours the P5 binary does not have (the L2
+#   reason column and the four-rule model). This is an expected mismatch.
+#
+# THE AUTHORITATIVE P5 LINUX RESULT (verified unchanged by P5.2)
+#   reports/P5/P5-FINAL-REPORT.md  section 7.2 : "Linux - 42/42 PASS"
+#   reports/P5/SHA256SUMS.txt                  : original hash of this file
+#
+# Treat this file as an archived artifact only. The P5 conclusion lives in the
+# P5 final report, not here.
+################################################################################
+TINYCPU P5 - Linux acceptance suite
+2026-12-12 22:47:46 +0800
+Exe    : /mnt/e/AI-Apps/TinyCPU/dist/p5/linux-x86_64/tinycpu
+SHA256 : d6e401e3181ca7d93072541d24dcdb522af0578154620aeedae53cfc6c295d54
+Size   : 56408 bytes
+========================================================================
+
+-- A. CPUID boundaries and leaf/subleaf queries --
+[PASS] RUN     A1  Declared max basic leaf was read
+                 max basic = 0x0000001c
+[PASS] RUN     A2  No CPUID leaf queried beyond the declared maximum
+                 39 leaves dumped, 0 out of range
+[PASS] RUN     A3  Leaf 7 subleaf enumeration is present and bounded
+                 leaf7:0 rows=1 leaf7:1 rows=1
+[PASS] RUN     A4  Extended leaves enumerated because max ext is declared
+                 extended rows present=9 max ext=0x80000008
+[PASS] RUN     A5  CPUID.0 EAX matches the identity query (self-consistent)
+                 leaf0 EAX=0x0000001c vs max basic=0x0000001c
+
+-- B. Raw register consistency --
+[PASS] RUN     B1  Vendor string decodes identically from the raw register dump
+                 regs='GenuineIntel' cli='GenuineIntel'
+[PASS] RUN     B2  Report evidence quotes the same leaf-1 ECX word as the dump
+                 report=0xfffa3223 dump=0xfffa3223
+[PASS] RUN     B3  Report evidence quotes the same leaf-1 EDX word as the dump
+                 report=0x1f8bfbff dump=0x1f8bfbff
+
+-- C. Implemented-field decoding (documented bit table) --
+[PASS] RUN     C1  All 14 capabilities cite the documented leaf/register/bit
+                 14/14 match
+[PASS] STATIC  C2  Rule table entries are the single source of those citations
+                 src/cap_table.asm holds the 14 records; capability.asm copies them into g_state
+[PASS] RUN     C3  FMA sources from leaf 1 ECX (spec: CPUID.1:ECX[12])
+[PASS] RUN     C4  AVX2 sources from leaf 7 EBX (spec: CPUID.7:0:EBX[5])
+
+-- D. Three-layer capability model --
+[PASS] RUN     D1  Report contains a three-layer row for all 14 capabilities
+                 rows parsed = 14
+[FAIL] RUN     D2  POPCNT/BMI1/BMI2 report L2 reason = NO_OS_GATE
+                 0/3 report NO_OS_GATE
+[FAIL] RUN     D2b  SSE family + AES-NI report L2 reason = UNOBSERVABLE_PRIVILEGED
+                 0/7 report UNOBSERVABLE_PRIVILEGED
+[FAIL] RUN     D2c  MMX reports L2 reason = TRANSIENT_OS_MANAGED (NOT NO_OS_GATE)
+                 MMX reason = 
+[FAIL] RUN     D2d  AVX family reports L2 reason = MEASURED
+                 0/3 report MEASURED
+[FAIL] RUN     D3  AVX family reports a real OS-enablement layer
+                 0/3 AVX-family capabilities have a concrete, measured L2
+[FAIL] RUN     D2e  MMX and SSE/AES-NI do not share an OS-state rule
+                 MMX= SSE= AES-NI=
+[PASS] RUN     D4  No capability claims usability without hardware support
+                 0 violations
+[PASS] RUN     D5  Status vocabulary limited to the four permitted tokens
+                 0 foreign tokens
+
+-- E. Dependency rules --
+[PASS] RUN     E1  --features lists all 14 rule rows
+                 14 rows
+[PASS] RUN     E2  Rule definitions are printed verbatim in the report
+                 3 rule definitions present
+[PASS] RUN     E3  AVX2/FMA never usable when AVX itself is not usable
+                 AVX.L3=SUPPORTED AVX2.L3=SUPPORTED FMA.L3=SUPPORTED
+
+-- F. AVX fault injection (existing proven harness) --
+[PASS] INJECT  F1  AVX safety gate still proven under injected OSXSAVE=0
+                 9 PASS / 0 FAIL
+
+-- G. AVX2 / FMA OS-state handling --
+[PASS] RUN     G1  AVX hardware reported independently of OS enablement
+                 AVX hardware = SUPPORTED
+[PASS] RUN     G2  AVX usability follows OSXSAVE + XCR0
+                 hw=SUPPORTED osx=SUPPORTED L2=SUPPORTED => usable=SUPPORTED
+[PASS] RUN     G3  AVX2/FMA usability tracks AVX usability
+                 AVX usable=SUPPORTED AVX2.L3=SUPPORTED FMA.L3=SUPPORTED
+
+-- H. BMI1 / BMI2 must not be gated by XCR0 --
+[PASS] RUN     H1  BMI1 layer-2 is NOT_AVAILABLE (no XSAVE state to enable)
+                 BMI1.L2=NOT_AVAILABLE
+[PASS] RUN     H2  BMI2 layer-2 is NOT_AVAILABLE (no XSAVE state to enable)
+                 BMI2.L2=NOT_AVAILABLE
+[PASS] RUN     H3  BMI1 usable whenever its hardware bit is set
+                 BMI1 L1=SUPPORTED L3=SUPPORTED
+[PASS] RUN     H4  BMI2 usable whenever its hardware bit is set
+                 BMI2 L1=SUPPORTED L3=SUPPORTED
+[PASS] INJECT  H5  BMI stays usable in the OSXSAVE-disabled build (G7)
+                 G7 from the injected harness
+
+-- I. TUI pages (pseudo-terminal) --
+[PASS] RUN     I1  TUI Features page renders the three-layer matrix on a real pty
+                 matrix=1 capability rows=14
+[PASS] RUN     I2  termios raw mode applied and restored after quit
+                 raw applied=1 restored=1
+
+-- J. CLI switches and legacy compatibility --
+[PASS] RUN     J1  Legacy CLI (no arguments) is unchanged at 32 lines
+                 32 lines, exit 0
+[PASS] RUN     J2  Legacy CLI contains no ANSI/TUI control bytes
+                 ESC bytes = 0
+[PASS] RUN     J3  --report produces plain diagnostic text with no ANSI
+                 exit=0 lines=58 ESC=0
+[PASS] RUN     J4  --cpuid produces plain diagnostic text with no ANSI
+                 exit=0 lines=46 ESC=0
+[PASS] RUN     J5  --features produces plain diagnostic text with no ANSI
+                 exit=0 lines=30 ESC=0
+[PASS] RUN     J6  --cli still selects the classic report
+[PASS] RUN     J7  Unknown switch is ignored and the classic report still prints
+                 exit=0 lines=32
+
+-- K. Report content matches the detections --
+[PASS] RUN     K1  Report brand matches the classic CLI brand
+                 brand='Intel(R) Core(TM) i5-14600KF'
+[PASS] RUN     K2  Report identities agree with the CLI family/model/stepping
+                 family='0x00000006 (6)'
+[PASS] RUN     K3  Report AVX-usable verdict equals the classic CLI AVX Usable line
+                 report=SUPPORTED cli=SUPPORTED
+[PASS] RUN     K4  Every L1 verdict is re-derivable from the quoted raw bit
+                 14/14 rows re-derived from raw evidence
+
+-- L. P5.2 rule matrix (14 capabilities, 4 rules) --
+[FAIL] RUN     L1  --features prints all four rule definitions
+                 2/4 rule descriptions present
+[FAIL] RUN     L2  Retired R3 XMM/no-OS-bit text is gone
+                 old misleading AES rule description removed
+[FAIL] RUN     L3  CR_OS_REQ is consumed: all 14 OS-REQ classes match the rule
+                 0/14 capabilities carry the expected OS requirement
+[FAIL] RUN     L4  Report states CR0/CR4 are privileged and not measurable
+                 privileged-register disclaimer present
+[FAIL] RUN     L5  MEASURED reason is claimed only for the XCR0-backed AVX family
+                 SSE reason=
+[PASS] RUN     L6  L3 derivation unchanged: non-AVX L3 == L1, AVX L3 gated by L2
+                 0 violations
+
+-- Summary --
+PASS: 41   FAIL: 11
+FAILED: D2 D2b D2c D2d D3 D2e L1 L2 L3 L4 L5
+RESULT: FAIL

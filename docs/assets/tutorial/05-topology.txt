@@ -1,0 +1,19 @@
+ Overview1  Features2  CPUID3  System4  Topology5  Export6
+Topology, Cache & Hypervisor----------------------------------------------------------------
+  NOTE: hypervisor present - figures describe the guest, not the silicon.
+Source leaf           CPUID 0x0B (V1 fallback)
+  LVL TYPE        LP  X2APIC
+  0   SMT        2  0000000a
+  1   CORE        32  0000000a
+Logical per core 2 logical processors
+Logical per pkg  32 logical processors
+Cache Hierarchy----------------------------------------------------------------
+  1   DATA        48 KiB
+  1   INSTRUCTION        32 KiB
+  2   UNIFIED        2048 KiB
+  3   UNIFIED        24576 KiB
+Hypervisor----------------------------------------------------------------
+State            DETECTED
+Vendor 4CC       Microsoft Hv
+Integrity        0 unset / 0
+  Sources: CPUID leaves 0x1F/0x0B, 0x04, 0x40000000. See --report for

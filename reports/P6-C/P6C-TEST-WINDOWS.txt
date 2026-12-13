@@ -1,0 +1,113 @@
+TINYCPU P6-C - deep report / TXT+CSV export / TUI Topology
+Timestamp : 2026-12-13 16:54:09 +08:00
+Exe       : E:\AI-Apps\TinyCPU\dist\p6d\windows-x86_64\tinycpu.exe
+SHA256    : 8BAD48B56745F793F4E8838A5FE59855FC099589691A3C17B51E1F4E68CEEED1
+========================================================================
+
+-- A. Deep report sections (C1) --
+[PASS] RUN    A0   section present: # IDENTITY
+[PASS] RUN    A1   section present: # THREE-LAYER CAPABILITY MATRIX
+[PASS] RUN    A2   section present: # RAW EVIDENCE
+[PASS] RUN    A3   section present: # XSAVE / AVX STATE EVIDENCE
+[PASS] RUN    A4   section present: # RULE INTEGRITY
+[PASS] RUN    A5   section present: # CPU TOPOLOGY
+[PASS] RUN    A6   section present: # CACHE HIERARCHY
+[PASS] RUN    A7   section present: # HYPERVISOR
+[PASS] RUN    A8   section present: # DATA PROVENANCE
+[PASS] RUN    A9   section present: # DETECTION LIMITS
+
+-- B. Rule integrity is surfaced (C1 requirement) --
+[PASS] RUN    B1   g_cap_unset_count is printed
+                  value='0   (g_cap_unset_count; 0 = every capability got a rule)'
+[PASS] RUN    B2   g_cap_rule_errors is printed
+                  value='0   (g_cap_rule_errors; 0 = every rule id was understood)'
+[PASS] RUN    B3   the reported unset count is 0 (every capability got a rule)
+                  0   (g_cap_unset_count; 0 = every capability got a rule)
+[PASS] RUN    B4   the reported rule-error count is 0 (every rule id understood)
+                  0   (g_cap_rule_errors; 0 = every rule id was understood)
+[PASS] RUN    B5   integrity verdict states consistent
+[PASS] STATIC B6   the integrity fields are real globals, not constants
+
+-- C. Data provenance legend (C1 requirement) --
+[PASS] RUN    C0   provenance legend defines MEASURED
+[PASS] RUN    C1   provenance legend defines DERIVED
+[PASS] RUN    C2   provenance legend defines UNKNOWN
+[PASS] RUN    C3   provenance legend defines UNOBSERVABLE
+[PASS] RUN    C4   provenance legend defines NOT_VERIFIED
+[PASS] RUN    C6   report states CR0/CR4 are privileged and unreadable
+[PASS] RUN    C7   report does not call a guest topology the physical one
+
+-- D. L2_REASON shown for every capability --
+[PASS] RUN    D1   all 14 capabilities carry an L2 reason
+                  14 rows
+[PASS] RUN    D2   no capability reports UNSET
+
+-- E. TXT export (C2) --
+[PASS] RUN    E1   TXT export exits 0 and creates the file
+                  exit=0
+[PASS] RUN    E2   TXT export is non-empty
+                  6752 bytes
+[PASS] RUN    E3   TXT export contains every deep-report section
+                  missing=0
+[PASS] RUN    E4   second TXT export is REFUSED (exit 1)
+                  exit=1
+[PASS] RUN    E5   refused TXT export left the file byte-identical
+
+-- F. CSV export (C2) --
+[PASS] RUN    F1   CSV export exits 0 and creates the file
+                  exit=0
+[PASS] RUN    F2   CSV is non-empty
+                  2282 bytes
+[PASS] RUN    FS0  CSV section present: environment
+[PASS] RUN    FS1  CSV section present: capabilities
+[PASS] RUN    FS2  CSV section present: topology
+[PASS] RUN    FS3  CSV section present: cache
+[PASS] RUN    FS4  CSV section present: hypervisor
+[PASS] RUN    FS5  CSV section present: integrity
+[PASS] RUN    FS6  CSV section present: limitations
+[PASS] RUN    F3   CSV capability header declares stable column names
+[PASS] RUN    F4   CSV cache header carries an explicit size_status column
+[PASS] RUN    F5   CSV cache rows report MEASURED for computed sizes
+[PASS] RUN    F6   CSV emits one row per capability (14)
+                  14 rows
+[PASS] RUN    F7   second CSV export is REFUSED (exit 1)
+                  exit=1
+[PASS] RUN    F8   refused CSV export left the file byte-identical
+
+-- G. Export path and failure handling (C2) --
+[PASS] RUN    G1   unwritable path reports bad path (exit 2)
+                  exit=2
+[PASS] RUN    G2   empty path reports bad path (exit 2)
+                  exit=2
+[PASS] RUN    G3   missing path argument reports bad path (exit 2)
+                  exit=2
+[PASS] RUN    G4   user-specified nested path is honoured
+                  exit=0
+[PASS] STATIC G5   Windows export uses CREATE_NEW (never overwrites)
+[PASS] STATIC G6   Linux export uses O_EXCL (never overwrites)
+
+-- H. TUI Topology page (C3) --
+[PASS] STATIC H1   Topology page function exists
+[PASS] STATIC H2   TUI_PAGE_TOPOLOGY is registered
+[PASS] STATIC H3   page count grew to 6
+[PASS] STATIC H4   render dispatch includes the Topology page
+[PASS] STATIC H5   tab bar names include Topology
+[PASS] STATIC H6   digit jump range covers page 6
+[PASS] STATIC H7   Topology page performs no CPUID (read-only view)
+
+-- I. Legacy surfaces unchanged (C compatibility) --
+[PASS] RUN    I1   classic CLI still prints 32 newline-terminated lines
+                  29 lines, 660 bytes
+[PASS] RUN    I2   classic CLI is byte-identical to the P5.2 baseline
+[PASS] RUN    I0   --cpuid still produces output
+                  3803 bytes
+[PASS] RUN    I1   --features still produces output
+                  1431 bytes
+[PASS] RUN    I2   --topology still produces output
+                  1363 bytes
+
+-- Summary --
+checks: 63   PASS: 63   FAIL: 0
+  RUN    : 53
+  STATIC : 10
+RESULT: PASS

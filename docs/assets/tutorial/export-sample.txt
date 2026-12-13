@@ -1,0 +1,125 @@
+TinyCPU v0.1.0-dev - CPU Deep Diagnostic Report
+Platform: Linux x86-64
+Execution Environment: Linux
+
+# IDENTITY
+--------------------------------------------------------------------------
+  Vendor:        GenuineIntel
+  Brand:         Intel(R) Core(TM) i5-14600KF
+  Max leaves:    0x0000001c / 0x80000008
+  OS (detected) : Ubuntu 20.04.6 LTS
+  Kernel/build:  6.18.58.1-microsoft-standard-WSL2
+  Virtualisation: Hypervisor present (CPUID.1:ECX[31]=1)
+
+# THREE-LAYER CAPABILITY MATRIX
+--------------------------------------------------------------------------
+CAP              L1 HARDWARE      L2 OS ENABLE     L3 USABILITY      L2 REASON
+--------------------------------------------------------------------------
+MMX             SUPPORTED       NOT_AVAILABLE   SUPPORTED       TRANSIENT_OS_MANAGED
+SSE             SUPPORTED       NOT_AVAILABLE   SUPPORTED       UNOBSERVABLE_PRIVILEGED
+SSE2            SUPPORTED       NOT_AVAILABLE   SUPPORTED       UNOBSERVABLE_PRIVILEGED
+SSE3            SUPPORTED       NOT_AVAILABLE   SUPPORTED       UNOBSERVABLE_PRIVILEGED
+SSSE3           SUPPORTED       NOT_AVAILABLE   SUPPORTED       UNOBSERVABLE_PRIVILEGED
+SSE4.1          SUPPORTED       NOT_AVAILABLE   SUPPORTED       UNOBSERVABLE_PRIVILEGED
+SSE4.2          SUPPORTED       NOT_AVAILABLE   SUPPORTED       UNOBSERVABLE_PRIVILEGED
+AES-NI          SUPPORTED       NOT_AVAILABLE   SUPPORTED       UNOBSERVABLE_PRIVILEGED
+POPCNT          SUPPORTED       NOT_AVAILABLE   SUPPORTED       NO_OS_GATE
+AVX             SUPPORTED       SUPPORTED       SUPPORTED       MEASURED
+AVX2            SUPPORTED       SUPPORTED       SUPPORTED       MEASURED
+FMA             SUPPORTED       SUPPORTED       SUPPORTED       MEASURED
+BMI1            SUPPORTED       NOT_AVAILABLE   SUPPORTED       NO_OS_GATE
+BMI2            SUPPORTED       NOT_AVAILABLE   SUPPORTED       NO_OS_GATE
+--------------------------------------------------------------------------
+L2 REASON semantics:
+  NO_OS_GATE      : no OS arbitration exists (GPR-only instruction sets).
+  EM/TS,EM/OSFXSR : the OS gate is architecturally real, but CR0/CR4 are
+                    PRIVILEGED; a user-mode process cannot read them, so
+                    L2 states the architectural gate, NOT a measurement.
+  TRANSIENT_OS_MANAGED: CR0.TS lazy-save class; normal OS state, recovered
+                    by the OS through #NM + CLTS. Never 'unsupported'.
+  MEASURED        : the gate WAS observed - XCR0 read by the guarded XGETBV.
+
+# RAW EVIDENCE (source of every verdict above)
+--------------------------------------------------------------------------
+CAP        SOURCE          REG   BIT       RAW VALUE  OS-REQ (spec)
+--------------------------------------------------------------------------
+MMX       0x00000001:0    EDX   bit 23  raw 0x1f8bfbff    MMX_STATE(EM/TS)
+SSE       0x00000001:0    EDX   bit 25  raw 0x1f8bfbff    XMM_STATE(EM/OSFXSR)
+SSE2      0x00000001:0    EDX   bit 26  raw 0x1f8bfbff    XMM_STATE(EM/OSFXSR)
+SSE3      0x00000001:0    ECX   bit 0   raw 0xfffa3223    XMM_STATE(EM/OSFXSR)
+SSSE3     0x00000001:0    ECX   bit 9   raw 0xfffa3223    XMM_STATE(EM/OSFXSR)
+SSE4.1    0x00000001:0    ECX   bit 19  raw 0xfffa3223    XMM_STATE(EM/OSFXSR)
+SSE4.2    0x00000001:0    ECX   bit 20  raw 0xfffa3223    XMM_STATE(EM/OSFXSR)
+AES-NI    0x00000001:0    ECX   bit 25  raw 0xfffa3223    XMM_STATE(EM/OSFXSR)
+POPCNT    0x00000001:0    ECX   bit 23  raw 0xfffa3223    NONE
+AVX       0x00000001:0    ECX   bit 28  raw 0xfffa3223    XSAVE(OSXSAVE+XCR0)
+AVX2      0x00000007:0    EBX   bit 5   raw 0x219c27ab    XSAVE(OSXSAVE+XCR0)
+FMA       0x00000001:0    ECX   bit 12  raw 0xfffa3223    XSAVE(OSXSAVE+XCR0)
+BMI1      0x00000007:0    EBX   bit 3   raw 0x219c27ab    NONE
+BMI2      0x00000007:0    EBX   bit 8   raw 0x219c27ab    NONE
+--------------------------------------------------------------------------
+
+# XSAVE / AVX STATE EVIDENCE
+--------------------------------------------------------------------------
+  XCR0 (low 32): 0x00000007
+  XGETBV run:    1
+  OSXSAVE:       SUPPORTED
+  AVX hardware:  SUPPORTED
+  AVX OS enabled: SUPPORTED
+  AVX usable:    SUPPORTED
+# RULE INTEGRITY
+--------------------------------------------------------------------------
+
+  Capabilities with unassigned L2_REASON : 0   (g_cap_unset_count; 0 = every capability got a rule)
+  Unrecognised rule dispatch errors     : 0   (g_cap_rule_errors; 0 = every rule id was understood)
+  Integrity verdict                     : consistent
+
+# CPU TOPOLOGY
+--------------------------------------------------------------------------
+
+  Source leaf   : CPUID leaf 0x0B (V1 fallback; 0x1F unavailable)
+  !! Hypervisor present: these topology figures describe the GUEST, not the silicon.
+
+LVL  TYPE                LP-COUNT  SHIFT  X2APIC-ID
+0    SMT            2         1       0x0000000c
+1    CORE           32        5       0x0000000c
+
+  Logical processors per core    : 2
+  Logical processors per package : 32
+
+# CACHE HIERARCHY
+--------------------------------------------------------------------------
+
+LVL  TYPE                SIZE      WAYSxLINE  SHARED-BY
+1    DATA           49152B              12x64         1
+1    INSTRUCTION    32768B              8x64          1
+2    UNIFIED        2097152B            16x64         1
+3    UNIFIED        25165824B           12x64         31
+
+# HYPERVISOR
+--------------------------------------------------------------------------
+
+  State         : DETECTED
+  Present bit   : CPUID.1:ECX[31] = 1
+  Max HV leaf   : 0x4000000b
+  Vendor (4CC)  : Microsoft Hv
+
+# DATA PROVENANCE
+--------------------------------------------------------------------------
+
+  MEASURED    - read from CPUID, CPU registers or an OS interface at run time.
+  DERIVED     - computed from MEASURED values by a documented rule (cache size, LP/core).
+  UNKNOWN     - the probe could not reach a conclusion within safe bounds.
+  UNOBSERVABLE- architecturally real but not readable from user mode (CR0/CR4 gate bits).
+  NOT_VERIFIED- supported by the code path but not observed on real hardware in this build.
+
+# DETECTION LIMITS
+--------------------------------------------------------------------------
+
+  * CR0.EM / CR0.TS / CR4.OSFXSR / CR0.MP are PRIVILEGED. A user-mode process cannot
+    read them, so the L2 OS-enablement layer states the architectural gate rather than a
+    measurement. Only the AVX layer is genuinely measured, through a guarded XGETBV.
+  * Topology and cache figures are what THIS execution environment exposes. Under a
+    hypervisor they describe the guest, not the physical package.
+  * Vendor strings are raw CPUID evidence and are NOT interpreted as a VM product.
+

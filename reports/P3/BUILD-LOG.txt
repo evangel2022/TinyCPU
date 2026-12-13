@@ -1,0 +1,58 @@
+===========================================================================
+TinyCPU Linux build
+Started : 2026-12-12 19:23:14 +0800
+Build root (native ext4) : /home/user/TinyCPU-P3
+Windows project          : /mnt/e/AI-Apps/TinyCPU
+===========================================================================
+
+-- Toolchain --
+  nasm : /usr/bin/nasm -> NASM version 2.14.02
+  ld   : /usr/bin/ld -> GNU ld (GNU Binutils for Ubuntu) 2.34
+  uname: x86_64 / 6.18.58.1-microsoft-standard-WSL2
+  fs   : ext2/ext3
+
+-- Staging sources (Windows project -> native ext4) --
+  staged shared.inc         (4129 bytes)
+  staged cpuid.asm          (2380 bytes)
+  staged cpu_info.asm       (8777 bytes)
+  staged features.asm       (13136 bytes)
+  staged report.asm         (16536 bytes)
+  staged linux_output.asm   (6933 bytes)
+  staged linux_main.asm     (3876 bytes)
+  (win_output.asm and main.asm are Windows-only and are NOT staged)
+
+-- Step 1: NASM assemble (elf64) --
+  OK  cpuid.o          656 bytes
+  OK  cpu_info.o       2752 bytes
+  OK  features.o       4976 bytes
+  OK  report.o         7024 bytes
+  OK  linux_output.o   1296 bytes
+  OK  linux_main.o     1824 bytes
+
+-- Step 2: link static ELF64 (no libc) --
+  ld -m elf_x86_64 -static -nostdlib --build-id=none -e _start -o /home/user/TinyCPU-P3/out/tinycpu /home/user/TinyCPU-P3/obj/cpuid.o /home/user/TinyCPU-P3/obj/cpu_info.o /home/user/TinyCPU-P3/obj/features.o /home/user/TinyCPU-P3/obj/report.o /home/user/TinyCPU-P3/obj/linux_output.o /home/user/TinyCPU-P3/obj/linux_main.o
+  OK  tinycpu  (14824 bytes)
+  SHA256: 6639edffc191dc8cfae1e15a8b563b8d26b8eea5e5d5ad716057a25734a11690
+
+-- Step 3: ELF structure verification --
+  $ file tinycpu
+    /home/user/TinyCPU-P3/out/tinycpu: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, not stripped
+  $ readelf -h (selected)
+      Class:                             ELF64
+      Data:                              2's complement, little endian
+      Type:                              EXEC (Executable file)
+      Machine:                           Advanced Micro Devices X86-64
+      Entry point address:               0x401bd0
+      Number of program headers:         3
+  $ readelf -l (interpreter check)
+    no INTERP segment (no dynamic interpreter) - OK
+  $ readelf -d (dynamic section check)
+    no dynamic section - OK
+
+-- Step 4: publish artifact to project dist/ --
+  published: /mnt/e/AI-Apps/TinyCPU/dist/linux-x86_64/tinycpu
+  size     : 14824 bytes
+  SHA256   : 6639edffc191dc8cfae1e15a8b563b8d26b8eea5e5d5ad716057a25734a11690
+
+BUILD SUCCESS
+Finished: 2026-12-12 19:23:14 +0800

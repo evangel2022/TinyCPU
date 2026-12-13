@@ -1,0 +1,47 @@
+TINYCPU - P4 - LINUX ELF / DEPENDENCY VERIFICATION
+Generated: 2026-12-12 20:13:44 +0800
+SHA256: c95523686df3f8fd84a42b44a8b3380d8b0dc7fee186dc9018adf2d092f82ba2
+Size: 40448 bytes
+========================================================================
+
+=== file ===
+/mnt/e/AI-Apps/TinyCPU/dist/p4/linux-x86_64/tinycpu: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, not stripped
+
+=== readelf -h (selected) ===
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Type:                              EXEC (Executable file)
+  Machine:                           Advanced Micro Devices X86-64
+  Entry point address:               0x401640
+
+=== readelf -l : INTERP check ===
+no PT_INTERP (PASS: no dynamic loader)
+
+=== readelf -d : dynamic section ===
+
+There is no dynamic section in this file.
+
+=== nm -u : undefined symbols ===
+(none) - no libc imports
+
+=== nm : platform separation (no Windows symbols expected) ===
+(none) - no Windows API symbols in the Linux image
+
+=== runtime syscall trace (output/exit only) ===
+write(1, "TinyCPU v0.1.0-dev\n", 19TinyCPU v0.1.0-dev
+write(1, "Platform: Linux x86-64\n", 23Platform: Linux x86-64
+write(1, "Execution Environment: WSL2\n", 28Execution Environment: WSL2
+write(1, "\n", 1
+write(1, "CPU Vendor: GenuineIntel\n", 25CPU Vendor: GenuineIntel
+write(1, "CPU Brand: Intel(R) Core(TM) i5-"..., 40CPU Brand: Intel(R) Core(TM) i5-14600KF
+write(1, "Family: 0x00000006 (6)\n", 23Family: 0x00000006 (6)
+write(1, "Model: 0x000000b7 (183)\n", 24Model: 0x000000b7 (183)
+...
+
+=== TUI syscall trace (termios ioctls present) ===
+ioctl(0, TCGETS, {B38400 opost isig icanon echo ...}) = 0
+ioctl(1, TCGETS, {B38400 opost isig icanon echo ...}) = 0
+ioctl(0, TCGETS, {B38400 opost isig icanon echo ...}) = 0
+ioctl(0, SNDCTL_TMR_START or TCSETS, {B38400 -opost -isig -icanon -echo ...}) = 0
+[?1049h[?25lioctl(1, TIOCGWINSZ, {ws_row=24, ws_col=80, ws_xpixel=0, ws_ypixel=0}) = 0
+[0m[23;1H[90mUp/Down  Left/Right page  1-5 jump  Tab  Enter  R redetect  F1 help  Esc back  Q quit[K[0m[?25h[0m[?1049lioctl(0, SNDCTL_TMR_START or TCSETS, {B38400 opost isig icanon echo ...}) = 0

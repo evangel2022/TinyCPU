@@ -1,0 +1,91 @@
+TINYCPU - P2 - TOOLCHAIN INFORMATION (Ubuntu-20.04 WSL2)
+Generated: 2026-12-12 19:15:16 +0800
+========================================================================
+All entries below are OBSERVATIONS. No build, assemble, or link was run.
+
+A. ASSEMBLER
+  nasm         EXISTS : /usr/bin/nasm
+               VERSION: NASM version 2.14.02
+  nasm -v : NASM version 2.14.02
+  ELF64 output format: SUPPORTED (see -hf format list in COMMAND-LOG.txt)
+
+B. GNU BINUTILS
+  ld           EXISTS : /usr/bin/ld
+               VERSION: GNU ld (GNU Binutils for Ubuntu) 2.34
+  as           EXISTS : /usr/bin/as
+               VERSION: GNU assembler (GNU Binutils for Ubuntu) 2.34
+  objdump      EXISTS : /usr/bin/objdump
+               VERSION: GNU objdump (GNU Binutils for Ubuntu) 2.34
+  readelf      EXISTS : /usr/bin/readelf
+               VERSION: GNU readelf (GNU Binutils for Ubuntu) 2.34
+  ar           EXISTS : /usr/bin/ar
+               VERSION: GNU ar (GNU Binutils for Ubuntu) 2.34
+  nm           EXISTS : /usr/bin/nm
+               VERSION: GNU nm (GNU Binutils for Ubuntu) 2.34
+  strip        EXISTS : /usr/bin/strip
+               VERSION: GNU strip (GNU Binutils for Ubuntu) 2.34
+
+C. FILE UTILITY
+  file         EXISTS : /usr/bin/file
+               VERSION: file-5.38
+
+D. COMPILERS (presence check only - NOT used to build TinyCPU)
+  gcc          EXISTS : /usr/bin/gcc
+               VERSION: gcc (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0
+  g++          EXISTS : /usr/bin/g++
+               VERSION: g++ (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0
+  clang        ABSENT
+  clang++      ABSENT
+  ld.lld       ABSENT
+  lld          ABSENT
+
+E. PYTHON / AUXILIARY
+  python3      EXISTS : /usr/bin/python3
+               VERSION: Python 3.8.10
+  python3 runs : 3.8.10
+  sha256sum    : /usr/bin/sha256sum -> ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+  bash         : /usr/bin/bash -> 5.0.17(1)-release
+  sh (dash)    : /usr/bin/dash
+
+F. BUILD HELPERS
+  make         EXISTS : /usr/bin/make
+               VERSION: GNU Make 4.2.1
+  cmake        ABSENT
+  pkg-config   EXISTS : /usr/bin/pkg-config
+               VERSION: 0.29.1
+
+G. DEBUG / TRACE
+  gdb          ABSENT
+  strace       EXISTS : /usr/bin/strace
+               VERSION: strace -- version 5.5
+  ltrace       EXISTS : /usr/bin/ltrace
+               VERSION: ltrace version 0.7.3.
+
+H. TARGET ARCHITECTURE SUPPORT
+  ld default emulations:
+    ld: supported emulations: elf_x86_64 elf32_x86_64 elf_i386 elf_iamcu elf_l1om elf_k1om i386pep i386pe
+    ld: emulation specific options:
+    ELF emulations:
+      --ld-generated-unwind-info  Generate exception handling info for PLT
+      --no-ld-generated-unwind-info
+                                  Don't generate exception handling info for PLT
+      --build-id[=STYLE]          Generate build ID note
+      --compress-debug-sections=[none|zlib|zlib-gnu|zlib-gabi]
+                                  Compress DWARF debug sections using zlib
+                                   Default: none
+      -z common-page-size=SIZE    Set common page size to SIZE
+      -z max-page-size=SIZE       Set maximum page size to SIZE
+
+  as target: x86_64
+  readelf recognises ELF64 x86-64 (demonstrated on /bin/sh):
+      Class:                             ELF64
+      Data:                              2's complement, little endian
+      Machine:                           Advanced Micro Devices X86-64
+
+I. BUILD TEST STATUS
+  Assembling or linking any source was NOT performed in this audit.
+  No .o, .elf, or executable was produced.
+
+J. APT / PACKAGE STATE (read-only; nothing installed, updated or removed)
+  apt present: /usr/bin/apt (apt 2.0.10 (amd64))
+  This audit did NOT run apt update / upgrade / install.

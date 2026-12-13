@@ -1,0 +1,55 @@
+TINYCPU P5.2 - FINAL VERIFICATION
+Generated: 2026-12-12 23:11:42 +08:00
+========================================================================
+
+=== BUILD ARTIFACTS ===
+  dist\p5.2\windows-x86_64\tinycpu.exe
+    SHA256 : E4861938B8883D6FCE4702A5ED554624AD8ADD82591061C98D4C826C0A40F3B7
+    Size   : 26112 bytes
+  dist\p5.2\linux-x86_64\tinycpu
+    SHA256 : FB01821036184DB4FA7E977E215C72EF8785C917786EA3D911FF46229BF599D6
+    Size   : 58696 bytes
+
+=== HISTORICAL ARTIFACTS (must be unchanged) ===
+  UNCHANGED   dist\linux-x86_64\tinycpu
+  UNCHANGED   dist\p4.1\linux-x86_64\tinycpu
+  UNCHANGED   dist\p4.1\windows-x86_64\tinycpu.exe
+  UNCHANGED   dist\p4\linux-x86_64\tinycpu
+  UNCHANGED   dist\p4\windows-x86_64\tinycpu.exe
+  UNCHANGED   dist\p5\linux-x86_64\tinycpu
+  UNCHANGED   dist\p5\windows-x86_64\tinycpu.exe
+  UNCHANGED   dist\tinycpu.exe
+  UNCHANGED   reports\P5\BASELINE-SHA256.txt
+  UNCHANGED   reports\P5\CPUID-DECODE-SPEC.md
+  UNCHANGED   reports\P5\DEPENDENCY-VERIFY.txt
+  UNCHANGED   reports\P5\P5-FINAL-REPORT.md
+  UNCHANGED   reports\P5\RUNTIME-OUTPUT-LINUX.txt
+  UNCHANGED   reports\P5\RUNTIME-OUTPUT-WINDOWS.txt
+  UNCHANGED   reports\P5\SHA256SUMS.txt
+  UNCHANGED   reports\P5\TEST-WINDOWS.txt
+  UNCHANGED   reports\P5\THREE-LAYER-MODEL.md
+  UNCHANGED   reports\P5\TUI-LINUX.txt
+  UNCHANGED   reports\P5\TUI-WINDOWS.txt
+  => 19/19 historical files unchanged
+
+=== KNOWN EXCEPTION (disclosed) ===
+  reports/P5/TEST-LINUX.txt : OVERWRITTEN during P5.2 dev, then marked
+  SUPERSEDED with original machine output preserved verbatim. Original bytes
+  unrecoverable (timestamped log, no copy). P5 conclusion preserved in
+  reports/P5/P5-FINAL-REPORT.md section 7.2 (Linux 42/42 PASS).
+  current SHA256: 1DA066FBD4DD8AE3773FF0F074AD73D904DB44FF41B408888028510F2DEAC105
+
+=== STRUCTURAL OFFSETS ===
+  CAP_OS_REQ      = 44
+  CAP_L2_REASON   = 48
+  CAP_SIZE        = 56  (TC_CAP_SIZE, authoritative in shared.inc)
+  TC_CAP_COUNT    = 14
+  TC_CAPS_BYTES   = 784
+  TC_STATE_SIZE   = 984
+  literal 48-byte strides in src/: 0 (all 49 refs symbolic)
+
+=== COMPLIANCE ===
+  .git present            : False
+  LICENSE/NOTICE created  : 0
+  reports/P5 file count   : 12 (unchanged)
+  new dirs created        : reports/P5.2, dist/p5.2

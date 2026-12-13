@@ -1,0 +1,100 @@
+TINYCPU - PE IMPORT REPORT
+Generated: 2026-12-12 18:33:49 +08:00
+Artifact SHA256: 4038D8EE08939F7B36378987F4AAEBAA70ADE4CD4FF85C514B01DAF492DAF234
+
+ARTIFACT
+  Path           : E:\AI-Apps\TinyCPU\dist\tinycpu.exe
+  Size           : 6144 bytes
+  SHA256         : 4038D8EE08939F7B36378987F4AAEBAA70ADE4CD4FF85C514B01DAF492DAF234
+
+PE HEADERS (parsed from file bytes by scripts/peinfo.ps1)
+  Machine        : 0x8664  IMAGE_FILE_MACHINE_AMD64 (x64)
+  Optional magic : 0x020b  PE32+ (64-bit)
+  Subsystem      : 3 (WINDOWS_CUI)
+  ImageBase      : 0x140000000
+  EntryPoint RVA : 0x000017d0
+  Sections       : 3
+    .text    VA=0x00001000 VSize=0x000d7e RawSize=0x000e00
+    .rdata   VA=0x00002000 VSize=0x00020e RawSize=0x000400
+    .data    VA=0x00003000 VSize=0x0043d0 RawSize=0x000200
+
+IMPORT TABLE
+  DLL: KERNEL32.dll
+    - GetConsoleScreenBufferInfo
+    - WriteConsoleW
+    - WriteFile
+    - ExitProcess
+    - GetStdHandle
+
+  Delay-load directory : ABSENT
+
+C RUNTIME VERDICT
+  Imported DLL count   : 1
+  Imported DLLs        : KERNEL32.dll
+  Forbidden CRT imports detected: 0
+  RESULT: PASS - no C Runtime module is imported
+
+CROSS-VALIDATION 1: Microsoft link.exe /dump /dependents
+----------------------------------------------------
+  Microsoft (R) COFF/PE Dumper Version 14.52.37029.0
+  Copyright (C) Microsoft Corporation.  All rights reserved.
+  
+  
+  Dump of file E:\AI-Apps\TinyCPU\dist\tinycpu.exe
+  
+  File Type: EXECUTABLE IMAGE
+  
+    Image has the following dependencies:
+  
+      KERNEL32.dll
+  
+    Summary
+  
+          5000 .data
+          1000 .rdata
+          1000 .text
+
+CROSS-VALIDATION 2: LLVM llvm-readobj --coff-imports
+----------------------------------------------------
+  
+  File: E:\AI-Apps\TinyCPU\dist\tinycpu.exe
+  Format: COFF-x86-64
+  Arch: x86_64
+  AddressSize: 64bit
+  Import {
+    Name: KERNEL32.dll
+    ImportLookupTableRVA: 0x2178
+    ImportAddressTableRVA: 0x2000
+    Symbol: GetConsoleScreenBufferInfo (560)
+    Symbol: WriteConsoleW (1636)
+    Symbol: WriteFile (1637)
+    Symbol: ExitProcess (395)
+    Symbol: GetStdHandle (776)
+  }
+
+CROSS-VALIDATION 3: LLVM llvm-readobj --file-headers (selected)
+----------------------------------------------------
+  Format: COFF-x86-64
+  Arch: x86_64
+  AddressSize: 64bit
+    Machine: IMAGE_FILE_MACHINE_AMD64 (0x8664)
+      IMAGE_FILE_EXECUTABLE_IMAGE (0x2)
+      IMAGE_FILE_LARGE_ADDRESS_AWARE (0x20)
+    Magic: 0x20B
+    MajorLinkerVersion: 14
+    MajorSubsystemVersion: 6
+    MinorSubsystemVersion: 0
+    Subsystem: IMAGE_SUBSYSTEM_WINDOWS_CUI (0x3)
+      IMAGE_DLL_CHARACTERISTICS_DYNAMIC_BASE (0x40)
+      IMAGE_DLL_CHARACTERISTICS_HIGH_ENTROPY_VA (0x20)
+      IMAGE_DLL_CHARACTERISTICS_NX_COMPAT (0x100)
+      IMAGE_DLL_CHARACTERISTICS_TERMINAL_SERVER_AWARE (0x8000)
+      ArchitectureRVA: 0x0
+      ArchitectureSize: 0x0
+    Magic: MZ
+
+CONCLUSION
+  The image imports exactly one DLL, KERNEL32.dll, for the five Win32 API
+  functions the program needs. No VCRUNTIME*, MSVCP*, MSVCRT, UCRTBASE or
+  api-ms-win-crt-* module appears in the import table, and no delay-load
+  directory exists. All three independent tools agree.

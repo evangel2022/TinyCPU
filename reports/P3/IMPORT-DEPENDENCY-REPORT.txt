@@ -1,0 +1,84 @@
+TINYCPU - P3 - IMPORT / DEPENDENCY REPORT (Linux)
+Generated: 2026-12-12 19:23:25 +0800
+Artifact : /mnt/e/AI-Apps/TinyCPU/dist/linux-x86_64/tinycpu
+SHA256   : 6639edffc191dc8cfae1e15a8b563b8d26b8eea5e5d5ad716057a25734a11690
+========================================================================
+
+1. DYNAMIC DEPENDENCIES (readelf -d)
+--------------------------------------------------------------------
+   
+   There is no dynamic section in this file.
+
+   VERDICT: no dynamic section => no DT_NEEDED entries =>
+            no libc, no glibc, no shared library of any kind.
+
+2. DYNAMIC INTERPRETER (readelf -l | grep INTERP)
+--------------------------------------------------------------------
+   No PT_INTERP program header.
+   VERDICT: the kernel loads this ELF directly; there is no
+            /lib64/ld-linux-x86-64.so.2 step.
+
+3. UNDEFINED (IMPORTED) SYMBOLS (nm -u)
+--------------------------------------------------------------------
+   (none)
+   VERDICT: a static executable with no undefined symbols cannot
+            reference any libc function.
+
+4. DYNAMIC SYMBOL TABLE (readelf --dyn-syms)
+--------------------------------------------------------------------
+
+5. RELOCATIONS (readelf -r)
+--------------------------------------------------------------------
+   
+   There are no relocations in this file.
+
+6. RUNTIME SYSCALL TRACE (strace, output+exit only)
+--------------------------------------------------------------------
+   write(1, "TinyCPU v0.1.0-dev\n", 19TinyCPU v0.1.0-dev
+   write(1, "Platform: Linux x86-64\n", 23Platform: Linux x86-64
+   write(1, "Execution Environment: WSL2\n", 28Execution Environment: WSL2
+   write(1, "\n", 1
+   write(1, "CPU Vendor: GenuineIntel\n", 25CPU Vendor: GenuineIntel
+   write(1, "CPU Brand: Intel(R) Core(TM) i5-"..., 40CPU Brand: Intel(R) Core(TM) i5-14600KF
+   write(1, "Family: 0x00000006 (6)\n", 23Family: 0x00000006 (6)
+   write(1, "Model: 0x000000b7 (183)\n", 24Model: 0x000000b7 (183)
+   write(1, "Stepping: 0x00000001 (1)\n", 25Stepping: 0x00000001 (1)
+   write(1, "\n", 1
+   write(1, "CPUID Max Leaf (Basic): 0x000000"..., 40CPUID Max Leaf (Basic): 0x0000001c (28)
+   write(1, "CPUID Max Leaf (Extended): 0x800"..., 51CPUID Max Leaf (Extended): 0x80000008 (2147483656)
+   write(1, "\n", 1
+   write(1, "Instruction Set:\n", 17Instruction Set:
+   write(1, "MMX: SUPPORTED\n", 15MMX: SUPPORTED
+   write(1, "SSE: SUPPORTED\n", 15SSE: SUPPORTED
+   write(1, "SSE2: SUPPORTED\n", 16SSE2: SUPPORTED
+   write(1, "SSE3: SUPPORTED\n", 16SSE3: SUPPORTED
+   write(1, "SSSE3: SUPPORTED\n", 17SSSE3: SUPPORTED
+   write(1, "SSE4.1: SUPPORTED\n", 18SSE4.1: SUPPORTED
+   write(1, "SSE4.2: SUPPORTED\n", 18SSE4.2: SUPPORTED
+   write(1, "AES-NI: SUPPORTED\n", 18AES-NI: SUPPORTED
+   write(1, "POPCNT: SUPPORTED\n", 18POPCNT: SUPPORTED
+   write(1, "AVX Hardware: SUPPORTED\n", 24AVX Hardware: SUPPORTED
+   write(1, "OSXSAVE: SUPPORTED\n", 19OSXSAVE: SUPPORTED
+   write(1, "AVX OS Enabled: SUPPORTED\n", 26AVX OS Enabled: SUPPORTED
+   write(1, "AVX Usable: SUPPORTED\n", 22AVX Usable: SUPPORTED
+   write(1, "AVX2 Hardware: SUPPORTED\n", 25AVX2 Hardware: SUPPORTED
+   write(1, "AVX2: SUPPORTED\n", 16AVX2: SUPPORTED
+   write(1, "FMA: SUPPORTED\n", 15FMA: SUPPORTED
+
+   VERDICT: output is produced by write(2) and termination by
+            exit_group(2). No libc printf/puts path exists.
+
+7. SYMBOLS: platform separation check
+--------------------------------------------------------------------
+   Windows backend symbols present in the Linux binary? (must be none)
+   (none) - no tc_win_* / KERNEL32 reference in the Linux image.
+   Linux backend symbols:
+     0000000000401ba9 T tc_out_exit
+     0000000000401bb7 t tc_out_exit.exit
+     0000000000401ba8 T tc_out_flush
+     0000000000401b60 T tc_out_puts
+     0000000000401b94 t tc_out_puts.done
+     0000000000401b71 t tc_out_puts.len_done
+     0000000000401b66 t tc_out_puts.len_loop
+     0000000000401b96 t tc_out_puts.write_error
+     0000000000401b7b t tc_out_puts.write_loop

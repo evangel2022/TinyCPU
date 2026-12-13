@@ -1,0 +1,366 @@
+TINYCPU - P2 - COMMAND LOG
+Generated: 2026-12-12 19:15:29 +08:00
+========================================================================
+Every command actually executed during this read-only audit, in order,
+with its real output. No command that installs, upgrades, reconfigures,
+or writes outside reports\P2\ was issued.
+
+-----------------------------------------------------------------------
+COMMAND LOG ENTRY: W1 Windows OS + architecture
+EXECUTED: Get-CimInstance Win32_OperatingSystem
+OUTPUT:
+  
+  Caption        : Microsoft Windows 11 企业版
+  Version        : 10.0.26300
+  BuildNumber    : 26300
+  OSArchitecture : 64 位
+  
+  
+
+-----------------------------------------------------------------------
+COMMAND LOG ENTRY: W2 WSL version
+EXECUTED: wsl --version
+OUTPUT:
+  WSL 版本: 3.0.5.0
+  内核版本: 6.18.58.1-1
+  WSLg 版本: 1.0.79
+  MSRDC 版本: 1.2.7391
+  Direct3D 版本: 1.611.1-81528511
+  DXCore 版本: 10.0.26100.1-240331-1435.ge-release
+  Windows 版本: 10.0.26300.10251
+  
+
+-----------------------------------------------------------------------
+COMMAND LOG ENTRY: W3 WSL distribution registration
+EXECUTED: wsl --list --verbose
+OUTPUT:
+    NAME              STATE           VERSION
+  * docker-desktop    Stopped         2
+    Ubuntu-20.04      Running         2
+  
+
+-----------------------------------------------------------------------
+COMMAND LOG ENTRY: W4 LxSS registry state
+EXECUTED: Get-ChildItem HKCU:\Software\Microsoft\Windows\CurrentVersion\Lxss
+OUTPUT:
+  docker-desktop Version=2 DefaultUid=0 Flags=15 State=1
+  Ubuntu-20.04 Version=2 DefaultUid=1000 Flags=15 State=1
+  
+
+-----------------------------------------------------------------------
+COMMAND LOG ENTRY: W5 .wslconfig (read only)
+EXECUTED: Get-Content C:\Users\evangel\.wslconfig
+OUTPUT:
+  [wsl2]
+  networkingMode=mirrored
+  
+
+-----------------------------------------------------------------------
+COMMAND LOG ENTRY: W6 Project dir baseline
+EXECUTED: Get-ChildItem E:\AI-Apps\TinyCPU -Recurse -File
+OUTPUT:
+  files=43 bytes=302723
+  exe_sha256=4038D8EE08939F7B36378987F4AAEBAA70ADE4CD4FF85C514B01DAF492DAF234
+  
+
+-----------------------------------------------------------------------
+COMMAND LOG ENTRY: W7 START Ubuntu-20.04 (authorized)
+EXECUTED: wsl -d Ubuntu-20.04 --exec /bin/sh -c 'echo BOOT_OK; id -un; pwd'
+OUTPUT:
+  BOOT_OK
+  user
+  /mnt/e/AI-Apps/TinyCPU
+  
+
+-----------------------------------------------------------------------
+COMMAND LOG ENTRY: W8 WSL state after boot
+EXECUTED: wsl --list --verbose
+OUTPUT:
+    NAME              STATE           VERSION
+  * docker-desktop    Stopped         2
+    Ubuntu-20.04      Running         2
+  
+
+-----------------------------------------------------------------------
+LINUX COMMANDS (all executed inside Ubuntu-20.04 via 'wsl -d Ubuntu-20.04 --exec /bin/bash -c ...')
+
+-----------------------------------------------------------------------
+COMMAND LOG ENTRY: L1 uname
+EXECUTED: uname -a; uname -m; uname -r; uname -s
+OUTPUT:
+  uname -a : Linux DESKTOP-93AG06F 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+  uname -m : x86_64
+  uname -r : 6.18.58.1-microsoft-standard-WSL2
+  uname -s : Linux
+  
+
+-----------------------------------------------------------------------
+COMMAND LOG ENTRY: L2 os-release
+EXECUTED: cat /etc/os-release; cat /etc/lsb-release
+OUTPUT:
+  NAME="Ubuntu"
+  VERSION="20.04.6 LTS (Focal Fossa)"
+  ID=ubuntu
+  ID_LIKE=debian
+  PRETTY_NAME="Ubuntu 20.04.6 LTS"
+  VERSION_ID="20.04"
+  HOME_URL="https://www.ubuntu.com/"
+  SUPPORT_URL="https://help.ubuntu.com/"
+  BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+  PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+  VERSION_CODENAME=focal
+  UBUNTU_CODENAME=focal
+  ---
+  DISTRIB_ID=Ubuntu
+  DISTRIB_RELEASE=20.04
+  DISTRIB_CODENAME=focal
+  DISTRIB_DESCRIPTION="Ubuntu 20.04.6 LTS"
+  
+
+-----------------------------------------------------------------------
+COMMAND LOG ENTRY: L3 user identity
+EXECUTED: id; id -u; pwd; echo $HOME
+OUTPUT:
+  uid=1000(user) gid=1001(user) groups=1001(user),4(adm),20(dialout),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev),118(netdev),1000(docker)
+  uid=1000 gid=1001
+  user=user home=/home/user pwd=/mnt/e/AI-Apps/TinyCPU
+  is_root=NO
+  
+
+-----------------------------------------------------------------------
+COMMAND LOG ENTRY: L4 nasm presence + version
+EXECUTED: command -v nasm; nasm -v
+OUTPUT:
+  path=/usr/bin/nasm
+  version=NASM version 2.14.02
+  
+
+-----------------------------------------------------------------------
+COMMAND LOG ENTRY: L5 nasm ELF64 output format list (-hf)
+EXECUTED: nasm -hf | sed -n "/valid output formats/,/^$/p"
+OUTPUT:
+  valid output formats for -f are (`*' denotes default):
+    * bin       flat-form binary files (e.g. DOS .COM, .SYS)
+      ith       Intel hex
+      srec      Motorola S-records
+      aout      Linux a.out object files
+      aoutb     NetBSD/FreeBSD a.out object files
+      coff      COFF (i386) object files (e.g. DJGPP for DOS)
+      elf32     ELF32 (i386) object files (e.g. Linux)
+      elf64     ELF64 (x86_64) object files (e.g. Linux)
+      elfx32    ELFX32 (x86_64) object files (e.g. Linux)
+      as86      Linux as86 (bin86 version 0.3) object files
+      obj       MS-DOS 16-bit/32-bit OMF object files
+      win32     Microsoft Win32 (i386) object files
+      win64     Microsoft Win64 (x86-64) object files
+      rdf       Relocatable Dynamic Object File Format v2.0
+      ieee      IEEE-695 (LADsoft variant) object file format
+      macho32   NeXTstep/OpenStep/Rhapsody/Darwin/MacOS X (i386) object files
+      macho64   NeXTstep/OpenStep/Rhapsody/Darwin/MacOS X (x86_64) object files
+      dbg       Trace of all info passed to output stage
+      elf       ELF (short name for ELF32)
+      macho     MACHO (short name for MACHO32)
+      win       WIN (short name for WIN32)
+  
+
+-----------------------------------------------------------------------
+COMMAND LOG ENTRY: L6 binutils presence
+EXECUTED: command -v ld as objdump readelf ar nm strip file
+OUTPUT:
+  ld -> /usr/bin/ld
+  as -> /usr/bin/as
+  objdump -> /usr/bin/objdump
+  readelf -> /usr/bin/readelf
+  ar -> /usr/bin/ar
+  nm -> /usr/bin/nm
+  strip -> /usr/bin/strip
+  file -> /usr/bin/file
+  
+
+-----------------------------------------------------------------------
+COMMAND LOG ENTRY: L7 binutils versions
+EXECUTED: ld --version; as --version; objdump --version; readelf --version; file --version
+OUTPUT:
+  ld : GNU ld (GNU Binutils for Ubuntu) 2.34
+  as : GNU assembler (GNU Binutils for Ubuntu) 2.34
+  objdump : GNU objdump (GNU Binutils for Ubuntu) 2.34
+  readelf : GNU readelf (GNU Binutils for Ubuntu) 2.34
+  file : file-5.38
+  ar : GNU ar (GNU Binutils for Ubuntu) 2.34
+  nm : GNU nm (GNU Binutils for Ubuntu) 2.34
+  strip : GNU strip (GNU Binutils for Ubuntu) 2.34
+  
+
+-----------------------------------------------------------------------
+COMMAND LOG ENTRY: L8 compilers presence (NOT used)
+EXECUTED: command -v gcc g++ clang clang++ ld.lld lld
+OUTPUT:
+  FOUND gcc -> /usr/bin/gcc : gcc (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0
+  FOUND g++ -> /usr/bin/g++ : g++ (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0
+  MISSING clang
+  MISSING clang++
+  MISSING ld.lld
+  MISSING lld
+  FOUND make -> /usr/bin/make : GNU Make 4.2.1
+  MISSING cmake
+  FOUND pkg-config -> /usr/bin/pkg-config : 0.29.1
+  
+
+-----------------------------------------------------------------------
+COMMAND LOG ENTRY: L9 python3 + sha256sum + shells
+EXECUTED: python3 --version; python3 -c ...; sha256sum; bash --version
+OUTPUT:
+  python3 -> /usr/bin/python3 : Python 3.8.10
+  runs: 3.8.10 x86_64 64bit
+  sha256sum -> /usr/bin/sha256sum
+  ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad  -
+  bash -> /usr/bin/bash 5.0.17(1)-release
+  sh -> /usr/bin/dash
+  
+
+-----------------------------------------------------------------------
+COMMAND LOG ENTRY: L10 ld emulations (x86-64 support)
+EXECUTED: ld --help | grep -A2 "supported emulations"
+OUTPUT:
+  ld: supported emulations: elf_x86_64 elf32_x86_64 elf_i386 elf_iamcu elf_l1om elf_k1om i386pep i386pe
+  
+
+-----------------------------------------------------------------------
+COMMAND LOG ENTRY: L11 readelf ELF64 x86-64 demonstration
+EXECUTED: readelf -h /bin/sh
+OUTPUT:
+    Class:                             ELF64
+    Data:                              2's complement, little endian
+    Type:                              DYN (Shared object file)
+    Machine:                           Advanced Micro Devices X86-64
+  
+
+-----------------------------------------------------------------------
+COMMAND LOG ENTRY: L12 syscall / ABI conditions
+EXECUTED: getconf LONG_BIT; readelf -h /bin/sh; ls unistd_64.h
+OUTPUT:
+  LONG_BIT=64
+  kernel=Linux 6.18.58.1-microsoft-standard-WSL2
+    Class:                             ELF64
+    Machine:                           Advanced Micro Devices X86-64
+  unistd_64.h: /usr/include/x86_64-linux-gnu/asm/unistd_64.h
+  kallsyms: PRESENT
+  loader: PRESENT
+  
+
+-----------------------------------------------------------------------
+COMMAND LOG ENTRY: L13 ordinary-user execution conditions
+EXECUTED: id -u; ls -ld $HOME; mount / /home
+OUTPUT:
+  uid=1000 is_root=NO
+  HOME=/home/user
+  HOME writable: YES
+  drwxr-xr-x 9 user user 4096 Dec  8 13:21 /home/user
+  /dev/sdd on / type ext4 (rw,relatime,discard,errors=remount-ro,data=ordered)
+  
+
+-----------------------------------------------------------------------
+COMMAND LOG ENTRY: L14 mount / exec semantics for /mnt/e
+EXECUTED: mount | grep "/mnt/e"
+OUTPUT:
+  E:\ on /mnt/e type 9p (rw,noatime,aname=drvfs;path=E:\;uid=1000;gid=1001;symlinkroot=/mnt/,cache=0x5,access=client,msize=65536,trans=fd,rfd=5,wfd=5)
+  ---
+  metadata option: ABSENT
+  ---
+  -rwxrwxrwx user:user /mnt/e/AI-Apps/TinyCPU/dist/tinycpu.exe
+  
+
+-----------------------------------------------------------------------
+COMMAND LOG ENTRY: L15 disk and memory
+EXECUTED: df -h / /mnt/e; free -h
+OUTPUT:
+  Filesystem      Size  Used Avail Use% Mounted on
+  /dev/sdd       1007G  132G  825G  14% /
+  E:\             489G  286G  203G  59% /mnt/e
+  ---
+                total        used        free      shared  buff/cache   available
+  Mem:           15Gi       440Mi        14Gi       3.0Mi       415Mi        14Gi
+  Swap:         4.0Gi          0B       4.0Gi
+  ---
+  stack=8192
+  KB
+  
+
+-----------------------------------------------------------------------
+COMMAND LOG ENTRY: L16 /proc/cpuinfo identity
+EXECUTED: grep vendor_id/model name/cpu family/model/stepping /proc/cpuinfo
+OUTPUT:
+  vendor_id	: GenuineIntel
+  model name	: Intel(R) Core(TM) i5-14600KF
+  cpu family	: 6
+  model		: 183
+  stepping	: 1
+  cpuid level	: 28
+  
+
+-----------------------------------------------------------------------
+COMMAND LOG ENTRY: L17 /proc/cpuinfo flags (full line)
+EXECUTED: grep -m1 "^flags" /proc/cpuinfo
+OUTPUT:
+  flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid tsc_known_freq pni pclmulqdq vmx ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves avx_vnni vnmi umip waitpkg gfni vaes vpclmulqdq rdpid movdiri movdir64b fsrm md_clear serialize ibt flush_l1d arch_capabilities
+  
+
+-----------------------------------------------------------------------
+COMMAND LOG ENTRY: L18 target feature tokens in flags
+EXECUTED: for f in mmx sse ... xsave osxsave
+OUTPUT:
+  PRESENT mmx
+  PRESENT sse
+  PRESENT sse2
+  PRESENT pni
+  PRESENT ssse3
+  PRESENT sse4_1
+  PRESENT sse4_2
+  PRESENT aes
+  PRESENT popcnt
+  PRESENT avx
+  PRESENT avx2
+  PRESENT fma
+  PRESENT bmi1
+  PRESENT bmi2
+  ABSENT  osxsave
+  PRESENT xsave
+  PRESENT xgetbv1
+  
+
+-----------------------------------------------------------------------
+COMMAND LOG ENTRY: L19 lscpu summary
+EXECUTED: lscpu
+OUTPUT:
+  Architecture:                            x86_64
+  CPU(s):                                  20
+  Vendor ID:                               GenuineIntel
+  CPU family:                              6
+  Model:                                   183
+  Model name:                              Intel(R) Core(TM) i5-14600KF
+  Stepping:                                1
+  Virtualization:                          VT-x
+  Hypervisor vendor:                       Microsoft
+  Virtualization type:                     full
+  ---
+  Hypervisor vendor:                       Microsoft
+  
+
+-----------------------------------------------------------------------
+COMMAND LOG ENTRY: L20 kernel header availability
+EXECUTED: ls /usr/src/linux-headers-$(uname -r)
+OUTPUT:
+  PRESENT /usr/src/linux-headers-6.18.58.1-microsoft-standard-WSL2
+  contents: include 
+  cpufeatures.h: 
+  
+
+-----------------------------------------------------------------------
+AUDIT TERMINATION
+EXECUTED: (audit end)
+OUTPUT:
+  No build, assemble, or link command was executed.
+  No package manager command was executed.
+  No sudo command was executed.
+  No file was written outside E:\AI-Apps\TinyCPU\reports\P2\.
+
